@@ -1,6 +1,6 @@
 # Deploy service playbook
 
-Wire a Service repo into an App across `{claims_repo}`, `{org}/.firestartr`, `app-<app>`, `{org}/state-argocd`, and the Service repo, or add a Deployment target to an existing App.
+Wire a Service repo into an App across `{claims_repo}`, `{org}/.firestartr`, `app-<app>`, and the Service repo, or add a Deployment target to an existing App.
 
 **Guide-first and PR-only.** Default to read-only: discover, plan, and walk the client through the ordered steps. Run `app apply` only when the client asks you to land the changes. Every repo is PR-only; commit only on branches and open PRs (`lifecycle.md` Governance). Skip `preflight`; `app plan` runs all checks.
 
@@ -11,6 +11,7 @@ Confirm from the request and Step 1 discovery before planning. Stop and state wh
 - **Existing shared Helm chart.** Authoring a new chart is out of scope.
 - **Target platform already configured** in `{org}/.firestartr/platforms/`. Bootstrapping a cluster or ArgoCD is out of scope.
 - **Single-service App** with a platform-managed Service repo in `{claims_repo}`. If the Service repo does not exist yet, run `create-claim` + `lifecycle` first, then return here. Importing an unmanaged repo or wiring a multi-service App is out of scope.
+- **The App's ArgoCD resources exist.** The platform team creates the `ApplicationSet` and `AppProject` named `app-<app>` under `state-argocd/apps/<app>/` on the default branch of `{org}/state-argocd`. Creating them is out of scope; the CLI and this playbook never write them.
 
 ## Step 1: Discover platform candidates
 
@@ -21,19 +22,18 @@ npx @firestartr/fs-forge-cli@{version} app discover --app <app> --service <servi
 npx @firestartr/fs-forge-cli@{version} schema show AppInputs
 ```
 
-Read candidates and proposals from `discover`: platforms (`tenants`, `envs`), registry aliases, cluster URLs, ArgoCD `slack_channel`, Service `owner` and `system` (including any cross-service disagreement), `release_type`, and proposed `track` per env.
+Read candidates and proposals from `discover`: platforms (`tenants`, `envs`), registry aliases, Service `owner` and `system` (including any cross-service disagreement), `release_type`, and proposed `track` per env.
 
 ## Step 2: Resolve inputs with the client
 
 Ask one question at a time with a recommended answer (`../SKILL.md`). Skip anything `discover` resolved unambiguously; the CLI derives `state_repo` and namespaces.
 
 1. **Deployment targets (`targets[]`: `platform`, `tenant`, `env`).** Auto-pick a singular `platform` or `tenant`; default `env` to the lowest candidate (such as `dev`) when unspecified.
-2. **Cluster API URL (`targets[].cluster_url`).** Always confirm the URL `discover` found in `state-argocd` per target cluster. When `discover` finds no cluster in `state-argocd`, ask the client; `https://kubernetes.default.svc` is the in-cluster address when ArgoCD runs on the target cluster.
-3. **Helm chart (`chart.name`, `chart.version`).** Always ask; there is no safe default. Recommend a chart only if it is reachable through the chosen registry alias and fits the target platform; otherwise ask without a recommendation.
-4. **Registry alias (`chart.registry`).** Auto-pick if one alias exists or one has `default: true`. Otherwise ask which existing alias in `docker_registries/` to use; this flow never renders new registries.
-5. **Track and flavor (`targets[].track`, `targets[].flavor`).** Propose `discover`'s `track` (`snapshots`, `pre-releases`, or `releases`) for each env and confirm. Ask `flavor` only if non-default.
-6. **Release type (`service.release_type`).** Skip if `discover` read it from `release-please-config.json`; otherwise confirm `discover`'s language proposal.
-7. **Conditional overrides.** Confirm the discovered ArgoCD `slack_channel` when present. Ask to pick `owner` or `system` only when `discover` reports disagreement across the App's Services. Pass `service.service_names` only when the client overrides `[<service>]`.
+2. **Helm chart (`chart.name`, `chart.version`).** Always ask; there is no safe default. Recommend a chart only if it is reachable through the chosen registry alias and fits the target platform; otherwise ask without a recommendation.
+3. **Registry alias (`chart.registry`).** Auto-pick if one alias exists or one has `default: true`. Otherwise ask which existing alias in `docker_registries/` to use; this flow never renders new registries.
+4. **Track and flavor (`targets[].track`, `targets[].flavor`).** Propose `discover`'s `track` (`snapshots`, `pre-releases`, or `releases`) for each env and confirm. Ask `flavor` only if non-default.
+5. **Release type (`service.release_type`).** Skip if `discover` read it from `release-please-config.json`; otherwise confirm `discover`'s language proposal.
+6. **Conditional overrides.** Ask to pick `owner` or `system` only when `discover` reports disagreement across the App's Services. Pass `service.service_names` only when the client overrides `[<service>]`.
 
 ## Step 3: Write temp inputs and run `app plan`
 
@@ -47,8 +47,8 @@ Pass `--out {render-dir}` (a `mktemp -d` path) when guiding the client manually 
 
 Show the client:
 
-- **Ordered steps.** Step 1 lands `{claims_repo}` with one PR per claim: `app-<app>`, then Service. The Service PR edits the Service claim to add the `build_and_dispatch_docker_images` and `release_please` Features; tell the client before running `app apply`. Step 2 opens `{org}/.firestartr`, `app-<app>`, and `{org}/state-argocd` in parallel after Step 1 provisions; merge `{org}/.firestartr` first so `app-<app>` validation reads `apps/<app>.yaml`. Step 3 opens the Service repo `.github/make_dispatches.yaml` PR after all Step 2 PRs merge.
-- **Conflicts and failed checks.** Format existing-file conflicts (never overwritten) and failed checks as a plain-language client checklist. For a `build-images` failure, `.github/build_images.yaml` belongs to the Service owner. Propose the smallest file holding the flavor keys the check names, each pointing at the repo's Dockerfile, and open the Service-repo PR only after the client confirms.
+- **Ordered steps.** Step 1 lands `{claims_repo}` with one PR per claim: `app-<app>`, then Service. The Service PR edits the Service claim to add the `build_and_dispatch_docker_images` and `release_please` Features; tell the client before running `app apply`. Step 2 opens `{org}/.firestartr` and `app-<app>` in parallel after Step 1 provisions; merge `{org}/.firestartr` first so `app-<app>` validation reads `apps/<app>.yaml`. Step 3 opens the Service repo `.github/make_dispatches.yaml` PR after all Step 2 PRs merge.
+- **Conflicts and failed checks.** Format existing-file conflicts (never overwritten) and failed checks as a plain-language client checklist. For a `build-images` failure, `.github/build_images.yaml` belongs to the Service owner. Propose the smallest file holding the flavor keys the check names, each pointing at the repo's Dockerfile, and open the Service-repo PR only after the client confirms. For an `argocd-app` failure, stop and hand off to the platform team using the checklist text the CLI prints: "Ask the platform team to create the `ApplicationSet` and `AppProject` `app-<app>` in `<org>/state-argocd`."
 - **Developer opt-ins** that `plan` notes (`values.yaml` / `global.yaml` / `<service>.yaml`, `AUTO_MERGE`, `extra_artifacts/`, `set: global.chart_version`).
 
 Act on the exit code:
@@ -79,7 +79,7 @@ npx @firestartr/fs-forge-cli@{version} app apply --inputs {inputs-file} \
 
 Write `--issue-title` and `--issue-body` in client terms (never "claim"). If an earlier attempt opened issue `{N}`, pass `--issue {N}` instead (`../reference/fs-forge-mutation-shared.md`). Add `--no-wait`, `--timeout <seconds>`, or `--org-plan free|paid` only when needed or requested.
 
-`app apply` lands Step 1 claims through the provision workflow, then opens the Step 2 and Step 3 PRs without merging them. Tell the client to merge the opened PRs in order: `{org}/.firestartr` first, then `app-<app>` and `{org}/state-argocd`, then the Service repo PR.
+`app apply` lands Step 1 claims through the provision workflow, then opens the Step 2 and Step 3 PRs without merging them. Tell the client to merge the opened PRs in order: `{org}/.firestartr` first, then `app-<app>`, then the Service repo PR.
 
 Act on the exit code:
 
