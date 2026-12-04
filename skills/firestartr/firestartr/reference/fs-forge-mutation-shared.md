@@ -46,7 +46,7 @@ re-run `--commit` blindly: inspect that run and the wet PR first.
 
 `edit` fetches repo-level defaults and applies them **after** client changes, filling only unset fields, never overriding intent. It validates the final defaulted document; `--commit` publishes it schema-valid. Preview filled fields with `--show-defaults` (`fs-forge-edit.md`).
 
-**`create` never applies defaults**, with or without `--commit`; output contains only flag-described fields. Preview additions with the read-only commands below and tell the client "the platform will also apply: …", distinct from the file.
+**`create` never applies defaults**, with or without `--commit`; output contains only flag-described fields. Preview additions with `create --show-defaults --json` (`org-default` fields; `create-claim.md` Step 3) and tell the client "the platform will also apply: …", distinct from the file. Read-only defaults commands:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} defaults apply <Kind>-<name>
@@ -59,4 +59,4 @@ npx @firestartr/fs-forge-cli@{version} defaults list [--json]
 
 TFWorkspaceClaim's `providers.terraform.sync` is an **all-or-nothing block** (`reference.md` Terraform policy): set any `sync.*` and the whole block stays as set; set none and the whole default block applies. Never top up a partial block.
 
-Ambiguous defaults location (multiple candidates, none conventional) hard-fails the three preview commands with candidates; `edit` warns on stderr and applies no defaults, never partial/best-guess. Network/auth fetch failures always hard-fail, never silently count as no defaults.
+Ambiguous defaults location (multiple candidates, none conventional) hard-fails the `defaults` commands with candidates; `edit` and `create --show-defaults` warn on stderr and apply no defaults, never partial/best-guess. Network/auth fetch failures always hard-fail, never silently count as no defaults.

@@ -31,7 +31,7 @@ Apply to every invocation, on top of whatever the matched playbook adds:
 
 ## Step 1: Resolve the target platform
 
-**Skill-target CLI version: `3.0.0`**
+**Skill-target CLI version: `3.2.0`**
 
 ```bash
 npx @firestartr/fs-forge-cli@{target} context --json
@@ -51,7 +51,7 @@ Touch no repository until `context` succeeds.
 `{version}` = `cli.pinned` if set, else `{target}`:
 - Unset or equal to `{target}`: no question.
 - Pinned below `{target}` (semver): offer to bump the pin to `{target}`
-  (show-before-write). Declined: use the pin only if its `--help` shows `kinds show` and `--create-issue`; otherwise stop and tell the client.
+  (show-before-write). Declined: use the pin only if its `--help` shows `kinds show` and `--create-issue`, and `create {kind} --help` shows `--diff` and `--show-defaults`; otherwise stop and tell the client.
 - Pinned above `{target}`: use it and say so.
 - Never ask because npm's `latest` differs.
 

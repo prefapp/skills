@@ -10,7 +10,7 @@ Construct from the request and policy (`../reference/reference.md`): derive name
 
 "Like X": read X (`edit <Kind>-<name>`, no mutating flags; `../reference/fs-forge-edit.md`) for kind and requested likeness (Feature names, visibility); don't copy its YAML or hand-copy a claim file.
 
-Plan = `create` output with requested fields, required identifiers and policy defaults. Never inherit credentials, vars, Features, annotations, provider settings (sync, org permissions, merge, technology), or `tfStateKey`; omit unless requested. Apply documented policy defaults (e.g. ComponentClaim/UserClaim `sync`), but don't bake in live claims-repo defaults; Step 4 previews the renderer's additions.
+Plan = `create` output with requested fields, required identifiers and policy defaults. Never inherit credentials, vars, Features, annotations, provider settings (sync, org permissions, merge, technology), or `tfStateKey`; omit unless requested. Apply documented policy defaults (e.g. ComponentClaim/UserClaim `sync`), but don't bake in live claims-repo defaults; Step 3's `--show-defaults` shows what the platform adds.
 
 ## General flow (all kinds)
 
@@ -30,13 +30,19 @@ npx @firestartr/fs-forge-cli@{version} create <kind> \
   [--<schema-org-flag>={org}] \
   --<flag>=<value> \
   ... \
+  --show-defaults --json \
   > {preview-file}
 ```
 
 `--<schema-org-flag>` is the kind's schema org field if it has one
 (`../reference/fs-forge-mutation-shared.md` `{org}` passthrough). No
 output flag; redirect stdout to `{preview-file}`, a `mktemp` path outside the
-repo (one per claim, reused in Steps 4-5). For `requiresPath: true`, discover the destination convention from existing claims; if none exists, ask the client for a normalized `claims/{...}/{name}.yaml` path. Pass `--path` on `--commit` only for these kinds; others reject it. Complex arrays/unions: temp JSON file + FlagSpec
+repo (one per claim, reused in Step 4). stdout is only the claim `--commit` writes; stderr is
+`{"fields": [{path, value, origin}]}` with origin `flag`, `schema-default`,
+`derived` or `org-default`. `org-default` fields come from the claims repo's
+`claims_defaults.yaml`; the platform fills them in, they are not in the file.
+`--show-defaults` needs network and GitHub auth; for a fully offline artifact,
+use `--diff --json` instead (no `org-default` fields). For `requiresPath: true`, discover the destination convention from existing claims; if none exists, ask the client for a normalized `claims/{...}/{name}.yaml` path. Pass `--path` on `--commit` only for these kinds; others reject it. Complex arrays/unions: temp JSON file + FlagSpec
 `.json` escape-hatch `path`, passed verbatim.
 
 ```bash
@@ -49,22 +55,11 @@ Fix errors before proceeding.
 > rejecting the claim: see
 > `troubleshooting.md#fs-forge-cli-command-failures`.
 
-### Step 4: Offer to preview the org's repo-level claim defaults
+### Step 4: Show plan, get explicit approval, land
 
-Needs network; skip if the client wants a fully offline artifact and declines. `create` never applies these (`../reference/fs-forge-mutation-shared.md` → "Claim defaults"):
+The plan is Step 3's fields by origin: what the client set, what the schema and CLI fill, and what the platform will also apply (`org-default`).
 
-```bash
-npx @firestartr/fs-forge-cli@{version} defaults apply -f {preview-file}
-```
-
-Compare to Step 3's file; tell the client what the platform will fill in,
-distinct from the file.
-
-### Step 5: Show plan, get explicit approval, land
-
-The plan is the Step 3 file plus any Step 4 preview.
-
-- **Landing now:** hand the approved Step 3 command to `lifecycle`'s fs-forge-managed flow for its single `--commit` run; rerun **without redirect** to show output and provisioning URL.
+- **Landing now:** hand the approved Step 3 command, without `--show-defaults --json`, to `lifecycle`'s fs-forge-managed flow for its single `--commit` run; rerun **without redirect** to show output and provisioning URL.
 - **Offline artifact:** hand Step 3's validated `{preview-file}` to `lifecycle`'s manual flow.
 
 ## Repository → ComponentClaim
