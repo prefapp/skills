@@ -45,7 +45,7 @@ Write the resolved YAML matching `AppInputs` to a `mktemp` file outside every re
 npx @firestartr/fs-forge-cli@{version} app plan --inputs {inputs-file} [--out {render-dir}]
 ```
 
-Pass `--out {render-dir}` (a `mktemp -d` path) when guiding the client manually so the rendered files are ready to copy. If the org-plan check fails with 403 and the client knows their GitHub org plan, pass `--org-plan free` or `--org-plan paid`.
+Pass `--out {render-dir}` (a `mktemp -d` path) when guiding the client manually so the rendered files are ready to copy. If the org-plan check fails with 403 and the client knows their GitHub org plan, pass `--org-plan free` or `--org-plan paid`, and keep passing it on every later `app plan` and `app apply` run (it is not saved in `{inputs-file}`).
 
 Show the client:
 
