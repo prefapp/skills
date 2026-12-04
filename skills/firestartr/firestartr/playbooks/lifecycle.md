@@ -12,7 +12,7 @@ Apply `../SKILL.md` Common rules. **PR-only; never commit to `main`**: branch â†
 
 **edit:** `edit` with `--diff` (no `--commit`); fix validation errors, show the unified YAML Claim diff, not relation tree, and get approval (`../reference/fs-forge-edit.md`).
 
-**create:** the previously shown `create` output (no `--commit`) is the plan; `create` has no `--diff`.
+**create:** the previously shown `create --show-defaults --json` fields (no `--commit`) are the plan (`create-claim.md` Step 3).
 
 ### Step 2: Re-run with `--commit` and the audit-issue flags
 
