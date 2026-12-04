@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/prefapp/skills/compare/firestartr-v0.6.0...firestartr-v0.7.0) (2026-12-04)
+
+
+### Features
+
+* **firestartr:** add deploy-service playbook ([#154](https://github.com/prefapp/skills/issues/154)) ([7fedb76](https://github.com/prefapp/skills/commit/7fedb761d5b51df038b1f50a3d9e3ecf3d8fed2b))
+* **firestartr:** preview create defaults with create --show-defaults ([#160](https://github.com/prefapp/skills/issues/160)) ([36aab65](https://github.com/prefapp/skills/commit/36aab65a129d6baa09c43367d39c86a09b8d393b))
+
 ## [0.6.0](https://github.com/prefapp/skills/compare/firestartr-v0.5.1...firestartr-v0.6.0) (2026-11-23)
 
 
