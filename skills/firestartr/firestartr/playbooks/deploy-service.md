@@ -15,6 +15,8 @@ Confirm from the request and Step 1 discovery before planning. Stop and state wh
 
 ## Step 1: Discover platform candidates
 
+If `npx @firestartr/fs-forge-cli@{version} app --help` fails (an older retained pin has no `app` commands), stop and offer to bump the pin to `{target}` (`../SKILL.md` Step 1).
+
 Treat the named service repo as `<service>`. Propose `<app> = <service>` and confirm in one line unless the client already named both.
 
 ```bash
@@ -48,7 +50,7 @@ Pass `--out {render-dir}` (a `mktemp -d` path) when guiding the client manually 
 Show the client:
 
 - **Ordered steps.** Step 1 lands `{claims_repo}` with one PR per claim: `app-<app>`, then Service. The Service PR edits the Service claim to add the `build_and_dispatch_docker_images` and `release_please` Features; tell the client before running `app apply`. Step 2 opens `{org}/.firestartr` and `app-<app>` in parallel after Step 1 provisions; merge `{org}/.firestartr` first so `app-<app>` validation reads `apps/<app>.yaml`. Step 3 opens the Service repo `.github/make_dispatches.yaml` PR after all Step 2 PRs merge.
-- **Conflicts and failed checks.** Format existing-file conflicts (never overwritten) and failed checks as a plain-language client checklist. For a `build-images` failure, `.github/build_images.yaml` belongs to the Service owner. Propose the smallest file holding the flavor keys the check names, each pointing at the repo's Dockerfile, and open the Service-repo PR only after the client confirms. For an `argocd-app` failure, stop and hand off to the platform team using the checklist text the CLI prints: "Ask the platform team to create the `ApplicationSet` and `AppProject` `app-<app>` in `<org>/state-argocd`."
+- **Conflicts and failed checks.** Format existing-file conflicts (never overwritten) and failed checks as a plain-language client checklist. For a `build-images` failure, `.github/build_images.yaml` belongs to the Service owner. If the file is missing, propose the smallest file holding the flavor keys the check names, each pointing at the repo's Dockerfile; otherwise propose the smallest patch that fixes what the check names, keeping the existing config. Open the Service-repo PR only after the client confirms. For an `argocd-app` failure, stop and hand off to the platform team using the checklist text the CLI prints: "Ask the platform team to create the `ApplicationSet` and `AppProject` `app-<app>` in `<org>/state-argocd`."
 - **Developer opt-ins** that `plan` notes (`values.yaml` / `global.yaml` / `<service>.yaml`, `AUTO_MERGE`, `extra_artifacts/`, `set: global.chart_version`).
 
 Act on the exit code:
@@ -86,7 +88,7 @@ Act on the exit code:
 - **Exit 0.** Done; proceed to Step 5.
 - **Exit 1.** Failed or not ready; stop and report completed PRs, pending PRs, and failed checks (`troubleshooting.md`). If Step 1 failed during provisioning after the claim landed on `main`, fix the cause and confirm provisioning succeeded before re-running, because a rerun trusts the claim files on `main` and skips Step 1.
 - **Exit 2.** Setup error (bad inputs, auth, or resolve error); stop and report it.
-- **Exit 3.** Pending (timeout or `--no-wait`); report the open PRs and merge order, then re-run `app apply --inputs {inputs-file} --issue {N}` once the client merges them.
+- **Exit 3.** Pending (timeout or `--no-wait`). If Step 1 is pending, its claim PRs belong to the provision workflow: confirm provisioning succeeded before re-running, as for exit 1. Otherwise report the open Step 2–3 PRs and merge order for the client. Then re-run `app apply --inputs {inputs-file} --issue {N}`.
 
 ## Step 5: Report
 
