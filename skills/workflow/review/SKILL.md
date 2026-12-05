@@ -5,7 +5,7 @@ description: "Review the changes since a fixed point (commit, branch, tag, or me
 
 > **Before acting:** read any root `AGENTS.md` / `CLAUDE.md` and obey it: repo rules override this skill.
 
-Three-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Three-axis review of the changes since a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating ticket / spec?
@@ -21,7 +21,7 @@ The issue tracker is GitHub (`gh` CLI). For conventions, see [setup-workflow/iss
 
 Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside the sub-agents.
 
@@ -64,19 +64,19 @@ Launch one sub-agent per axis in parallel, in the foreground, with your harness'
 
 **Standards sub-agent prompt**: include:
 
-- The full diff command and commit list.
+- Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt**: include:
 
-- The diff command and commit list.
+- Both diff commands and the commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
 **Debt sub-agent prompt**: include:
 
-- The diff command and commit list.
+- Both diff commands and the commit list.
 - The absolute paths of [zero-tech-debt/references/04-audit-patterns.md](../zero-tech-debt/references/04-audit-patterns.md) and [05-decision-filters.md](../zero-tech-debt/references/05-decision-filters.md).
 - The brief: "Hunt cruft (compatibility paths, versioned twins, stale flags, pass-through layers, abstractions with one caller) in what the diff adds and in the functions and modules it edits. Walk every pattern in 04-audit-patterns.md over those files, and judge each candidate against 05-decision-filters.md. Find a candidate's callers before calling it dead; keep anything a repo rule, a live caller, or an in-flight migration still needs; skip what tooling enforces. Fowler smells belong to the Standards axis. Report (a) each finding: pattern, `file:line`, quoted hunk, and the fix (delete, inline, rename, or merge) in one sentence; (b) cruft outside that scope as follow-ups, one line each; (c) the patterns that found nothing. Under 400 words."
 

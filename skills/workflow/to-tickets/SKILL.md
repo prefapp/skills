@@ -63,9 +63,9 @@ For each approved ticket, publish a new GitHub issue (`gh issue create`) in depe
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the issue tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the issue tracker.
 
 ## What to build
 

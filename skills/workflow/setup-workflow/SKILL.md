@@ -29,7 +29,7 @@ Read whatever exists; don't assume:
 - Legacy `CONTEXT.md` / `CONTEXT-MAP.md` anywhere in the repo (the old names for the same files).
 - `docs/adr/` and any per-package `docs/adr/` directories.
 - `docs/agents/triage-labels.md`: the triage label vocabulary (for the `triage` skill).
-- `pnpm-workspace.yaml`, root `package.json` `workspaces`, or populated `packages/*` directories with their own `src/`: signals a monorepo.
+- [Bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. Almost every repo has just one.
 
 ### 2. Decide the layout
 
@@ -43,7 +43,7 @@ Detect the repo's current state and pick the layout:
 - **`GLOSSARY-MAP.md` exists at root** → already multi-context. Extend it; never clobber.
 - **Root `GLOSSARY.md` exists, no `GLOSSARY-MAP.md`** → single-context.
 - **Neither exists** → no-docs. Pick by repo shape:
-  - **Monorepo-like**: `pnpm-workspace.yaml` exists, root `package.json` has a `workspaces` field, **or** populated `packages/*` directories have their own `src/` → suggest **multi-context**.
+  - **Several bounded contexts** found in exploration → suggest **multi-context**.
   - **Otherwise** → suggest **single-context**.
 
 Present what you found and the proposed layout, and confirm with the user before writing.
