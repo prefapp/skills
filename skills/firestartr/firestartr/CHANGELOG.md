@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.8.0](https://github.com/prefapp/skills/compare/firestartr-v0.7.0...firestartr-v0.8.0) (2026-12-11)
+
+
+### Features
+
+* **firestartr:** land hand-written claim files with fs-forge apply -f ([#164](https://github.com/prefapp/skills/issues/164)) ([25c5441](https://github.com/prefapp/skills/commit/25c54417f0b09e15791747b3c28970be34f09420))
+* **firestartr:** use fs-forge hydrate and stop re-hydrating after auto-hydrate ([#165](https://github.com/prefapp/skills/issues/165)) ([6a21cc3](https://github.com/prefapp/skills/commit/6a21cc3cb163915213cf9b79d64a1b7e230397d3))
+
+
+### Bug Fixes
+
+* **firestartr:** always set providers.github.name for GroupClaims ([#170](https://github.com/prefapp/skills/issues/170)) ([78e8279](https://github.com/prefapp/skills/commit/78e8279ca6051fa4c6f0b37c6f572b12f4afc0ff))
+* **firestartr:** document that features edit validates args against the pinned version ([#163](https://github.com/prefapp/skills/issues/163)) ([65476e2](https://github.com/prefapp/skills/commit/65476e239e743eb20a9d50c5d69c063200f79182))
+
 ## [0.7.0](https://github.com/prefapp/skills/compare/firestartr-v0.6.0...firestartr-v0.7.0) (2026-12-04)
 
 
