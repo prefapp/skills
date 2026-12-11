@@ -22,7 +22,7 @@ See `../reference/fs-forge-mutation-shared.md`'s `--commit` warning. After provi
 
 ### Step 3: Report the outcome
 
-Don't poll, hydrate or merge the wet PR yourself; `--commit` did it. Check the dispatched `provision-claim.yaml` run and link the audit issue. Manual hydrate only if the client explicitly asks (`../reference/gh-cookbook.md` → "Trigger hydration and wait").
+Don't poll, hydrate or merge the wet PR yourself; `--commit` did it. Check the dispatched `provision-claim.yaml` run and link the audit issue. Manual hydrate only if the client explicitly asks (`../reference/fs-forge-hydrate.md`).
 
 If the output says `No wet PR found for this claim; skipping check watch.`, no
 checks were watched: don't report them as passed. Run
@@ -89,7 +89,3 @@ For each removed file, read its `last-state-pr` at `$BASE` (`../reference/diagno
 If `delete.supported: false`, don't remove the file yourself. Tell the client no automated path exists; they must remove it by hand.
 
 Otherwise, confirm removal to the client once the change has landed.
-
-## Hydration name
-
-The hydrate name is the claim's name, not its file path; for a group use its normalized slug, not its display name.

@@ -36,7 +36,7 @@ Claim value vs state value.
 
 Before calling a mismatch drift, check for pending hydration:
 - Open state-repo PR on `automated/CRs-update` → wait for merge.
-- Claim newer than state → recommend hydrating (kind + name), not editing.
+- Claim newer than state → recommend hydrating (kind + name; `../reference/fs-forge-hydrate.md`, which says when an auto-hydrate run is already in flight), not editing.
 
 Warn the client: only a mismatch persisting **after** hydration and state-PR merge is genuine drift.
 

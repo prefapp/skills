@@ -20,7 +20,7 @@ Read only the matched failure surface.
 
 ## Diagnose, don't fix: with one exception
 
-Report findings and route fixes to `create-claim`/`edit-claim`/`lifecycle`; never edit here. Exception: offer to trigger re-hydration (`../reference/gh-cookbook.md` → "Trigger hydration and wait"), as in `catalog.md` and `reconciliation.md` Freshness.
+Report findings and route fixes to `create-claim`/`edit-claim`/`lifecycle`; never edit here. Exception: offer to trigger re-hydration (`../reference/fs-forge-hydrate.md`), as in `catalog.md` and `reconciliation.md` Freshness.
 
 ## Escalation boundary
 
@@ -58,8 +58,11 @@ PR-verify is an Actions run, not a check-run/PR-comment step; read its log (`../
 
 `::error::No CR files found for claim '<name>' (<kind>). The claim may not
 exist.` → client-fixable: check name/kind spelling and that the defining PR
-merged. A GroupClaim referencing an un-hydrated UserClaim fails the same way:
-hydrate the user first, then retry. Any other failed step: read it once
+merged. A GroupClaim referencing a user whose state PR hasn't merged fails the
+same way: `hydrate` the user, wait for its state PR to merge, then retry the
+group (`../reference/fs-forge-hydrate.md`). No state PR after a person merged a
+claims PR: that PR's auto-hydrate run owns it; wait on it before hydrating
+(same page). Any other failed step: read it once
 (`../reference/diagnostics.md`); a recognized fs-forge/render shape is
 client-fixable, anything else escalates.
 
