@@ -81,8 +81,9 @@ the `.json` hatch: one per Feature. Skips schema validation; run
 **Ask for:** display name, email, role (`admin`/`member`, default `member`),
 teams to add.
 
-Teams named → add the user to each `GroupClaim`'s root-level `members` in
-the **same** PR (`edit-claim`); hydrate the user before the groups.
+Teams named → add the user to each `GroupClaim`'s root-level `members`
+(`edit-claim`) only after the user's own `--commit` run has finished: a group's
+hydrate needs the user's state PR merged (`../reference/fs-forge-hydrate.md`).
 
 ## Team → GroupClaim
 
