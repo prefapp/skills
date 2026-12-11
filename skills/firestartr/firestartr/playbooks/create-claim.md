@@ -80,8 +80,14 @@ users before groups).
 
 `members` is optional: omit the flag unless the client names members.
 
+Always pass `--providers.github.name=<claim name>`, `--providers.github.org`
+and `--providers.github.privacy` (values from the `--show-defaults`
+`org-default` rows): PR Verify requires `name`, the CLI does not derive it,
+and any `providers.github` flag stops the org defaults merging.
+
 Non-slug name: `../reference/reference.md` naming rules (`name` slug;
-`profile.displayName` / `providers.github.name` keep the original).
+`profile.displayName` / `providers.github.name` keep the original, so pass
+the original as `--providers.github.name`).
 
 ## TF workspace → TFWorkspaceClaim
 
