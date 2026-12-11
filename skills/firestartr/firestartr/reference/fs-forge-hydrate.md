@@ -20,6 +20,13 @@ npx @firestartr/fs-forge-cli@{version} hydrate <kind> <name> --commit
 
 `--no-wait` returns after the dispatch with the run unconfirmed; use it only when the client asks.
 
+A GitHub-claim hydrate auto-merges its state PR. Secrets and TFWorkspace claims default to `automerge: false`: merge the PR (`{state_repo}` is the kind's `stateRepo` from `kinds show`), or the resource is not reconciled.
+
+```bash
+gh pr list --repo {state_repo} --limit 5
+gh pr merge {pr} --repo {state_repo} --squash
+```
+
 | Error | Meaning |
 |---|---|
 | `Claim not found: <Kind>-<name>` | Wrong kind or name, or the claims PR has not merged |
