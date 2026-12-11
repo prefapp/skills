@@ -56,7 +56,7 @@ gh api repos/{state_repo}/commits/{sha}/check-runs \
 gh pr view {pr} --repo {state_repo} --comments   # same plan/error text, as a sticky comment
 ```
 
-`{sha}` is the PR's last commit: `gh pr view {pr} --json headRefOid --jq .headRefOid`.
+`{sha}` is the PR's last commit: `gh pr view {pr} --repo {state_repo} --json headRefOid --jq .headRefOid`.
 
 ## Apply / destroy: check runs + sticky PR comment (post-merge)
 

@@ -40,7 +40,7 @@ gh run watch {auto_hydrate_run_id} --repo {claims_repo} --exit-status
 gh pr view {pr} --repo {claims_repo} --comments
 ```
 
-Each claim runs in its own hydrate run, not in the auto-hydrate run. A succeeded claim's line links its hydrate run: the number ending the URL is `{run_id}` for `diagnostics.md`. A failed claim's line has no link: read its `Triggered run ID:` in the auto-hydrate run's log (`gh run view {auto_hydrate_run_id} --log`). Retry a failed claim with `hydrate --commit` once its cause is fixed. Deleted claims are skipped: they have their own delete workflows (`../playbooks/lifecycle.md`).
+Each claim runs in its own hydrate run, not in the auto-hydrate run. A succeeded claim's line links its hydrate run: the number ending the URL is `{run_id}` for `diagnostics.md`. A failed claim's line has no link: read its `Triggered run ID:` in the auto-hydrate run's log (`gh run view {auto_hydrate_run_id} --repo {claims_repo} --log`). Retry a failed claim with `hydrate --commit` once its cause is fixed. Deleted claims are skipped: they have their own delete workflows (`../playbooks/lifecycle.md`).
 
 ## Users before groups
 
