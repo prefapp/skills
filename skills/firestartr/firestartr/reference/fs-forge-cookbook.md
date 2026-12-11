@@ -7,6 +7,7 @@ Read the reference for the task:
 | discover a kind's flags, pass `{org}`, use `--commit`, or preview claim defaults | `fs-forge-mutation-shared.md` |
 | read or edit an existing claim | `fs-forge-edit.md` |
 | land a hand-written claim file (offline `create` file or hand edit) | `fs-forge-apply.md` |
+| hydrate an existing claim, or wait on the hydrate a claims PR triggered | `fs-forge-hydrate.md` |
 | list an org's claims, render its topology, or print an arbitrary relation graph | `fs-forge-discovery.md` |
 | check whether a name is free before create/edit/delete | `fs-forge-preflight.md` |
 | watch check runs on a state-repo PR, or get point-in-time check status | `../playbooks/reconciliation.md` |

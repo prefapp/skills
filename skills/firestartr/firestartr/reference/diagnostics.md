@@ -56,7 +56,7 @@ gh api repos/{state_repo}/commits/{sha}/check-runs \
 gh pr view {pr} --repo {state_repo} --comments   # same plan/error text, as a sticky comment
 ```
 
-`{sha}` is the PR's last commit: `gh pr view {pr} --json headRefOid --jq .headRefOid`.
+`{sha}` is the PR's last commit: `gh pr view {pr} --repo {state_repo} --json headRefOid --jq .headRefOid`.
 
 ## Apply / destroy: check runs + sticky PR comment (post-merge)
 
@@ -77,17 +77,14 @@ error occurred while executing the Terraform apply operation.`): confirms failur
 
 ## Hydrate-workflow run logs
 
-Dispatch by **filename**, never display name (hidden zero-width spaces before emoji):
+`{run_id}` is the `runId` in `hydrate --commit` output, or the claim's hydrate run ID from auto-hydrate (`fs-forge-hydrate.md`). To start a run: `fs-forge-hydrate.md`.
 
 ```bash
-RUN_ID=$(gh workflow run {hydrate-workflow-filename} --repo {claims_repo} \
-  -r {branch} -f name={claim_name} [-f kind={ClaimKind}] 2>&1 | grep -oE 'runs/[0-9]+' | grep -oE '[0-9]+')
-gh run watch "$RUN_ID" --repo {claims_repo} --exit-status
-gh run view "$RUN_ID" --repo {claims_repo} --log-failed
+gh run view {run_id} --repo {claims_repo} --log-failed
 ```
 
-`{hydrate-workflow-filename}`: `kinds show <id> --json` (`gh-cookbook.md` → "Trigger hydration and wait"). `::error::No CR files found for
-claim '<name>' (<kind>). The claim may not exist.`: check name/kind spelling, claims PR merge and, for GroupClaim referencing UserClaim, user-first hydration.
+`::error::No CR files found for
+claim '<name>' (<kind>). The claim may not exist.`: check name/kind spelling, claims PR merge and, for GroupClaim referencing UserClaim, users before groups (`fs-forge-hydrate.md`).
 
 ## Claim ↔ state cross-referencing
 

@@ -20,9 +20,9 @@ npx @firestartr/fs-forge-cli@{version} kinds show <kind> --json | jq -r '.orgFie
 
 ## The `--commit` warning
 
-`create`/`edit`/`apply -f --commit` creates a branch, commits the claim, opens the PR and dispatches `provision-claim.yaml`, which waits for verify, merges, dispatches and waits for hydration when applicable, and merges the wet PR. Never use before client approval or follow with manual hydration. For status, check the dispatched run; trigger a separate manual hydrate (`gh-cookbook.md`) only if explicitly requested.
+`create`/`edit`/`apply -f --commit` creates a branch, commits the claim, opens the PR and dispatches `provision-claim.yaml`, which waits for verify, merges, dispatches and waits for hydration when applicable, and merges the wet PR. Never use before client approval or follow with manual hydration. For status, check the dispatched run; trigger a separate manual hydrate (`fs-forge-hydrate.md`) only if explicitly requested.
 
-Every `--commit`, on any command, carries an audit issue:
+Every `--commit` except `hydrate`'s, which takes neither `--issue` nor `--create-issue`, carries an audit issue:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> ... --commit \
@@ -46,7 +46,7 @@ re-run `--commit` blindly: inspect that run and the wet PR first.
 
 `edit` fetches repo-level defaults and applies them **after** client changes, filling only unset fields, never overriding intent. It validates the final defaulted document; `--commit` publishes it schema-valid. Preview filled fields with `--show-defaults` (`fs-forge-edit.md`).
 
-**`create` never applies defaults**, with or without `--commit`; output contains only flag-described fields. Preview additions with `create --show-defaults --json` (`org-default` fields; `create-claim.md` Step 3) and tell the client "the platform will also apply: …", distinct from the file. Read-only defaults commands:
+**`create` never applies defaults**, with or without `--commit`; output contains only flag-described fields. Preview additions with `create --show-defaults --json` (`org-default` fields; `../playbooks/create-claim.md` Step 3) and tell the client "the platform will also apply: …", distinct from the file. Read-only defaults commands:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} defaults apply <Kind>-<name>
