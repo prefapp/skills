@@ -14,7 +14,7 @@ Apply `../SKILL.md` Common rules. **PR-only; never commit to `main`**: branch �
 
 **create:** the previously shown `create --show-defaults --json` fields (no `--commit`) are the plan (`create-claim.md` Step 3).
 
-**hand-written file** (offline create or hand edit): first check that every `user:` / `group:` / `system:` / `domain:` / `ref:secretsclaim:` reference points at an existing claim and that the name matches `^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$`, ≤63 chars (`../reference/reference.md`). Then `apply -f` without `--commit`, show the printed claim and target, and for a hand edit also what changed from the claim read before editing (`../reference/fs-forge-apply.md`).
+**hand-written file** (offline create or hand edit): first check that every `user:` / `group:` / `system:` / `domain:` / `ref:secretsclaim:` reference points at an existing claim and that the name matches `^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$`, ≤63 chars (`../reference/reference.md`). Then `apply -f` without `--commit` (`../reference/fs-forge-apply.md`); for a hand edit, the plan also includes what changed from the claim read before editing.
 
 ### Step 2: Re-run with `--commit` and the audit-issue flags
 

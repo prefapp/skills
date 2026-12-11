@@ -4,13 +4,13 @@
 
 ## Land a claim file
 
-`apply` runs the same validation as `validate -f`; don't run `validate` first. Always dry-run before committing:
+`apply` runs the same validation as `validate -f`; don't run `validate` first. Dry-run:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} apply -f {claim-file} [--path {path}]
 ```
 
-Show the printed claim and its target, and get approval before re-running with `--commit` and the audit-issue flags (`fs-forge-mutation-shared.md`):
+With `--commit` and the audit-issue flags (`fs-forge-mutation-shared.md`):
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} apply -f {claim-file} [--path {path}] --commit \

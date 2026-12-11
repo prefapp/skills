@@ -11,7 +11,7 @@ Translate the client's request and report results in their terms; never say "cla
 **Asking the client:** use `grilling` if available: one question at a time,
 each with a recommended answer. Prefer exploring the repos over asking.
 
-**Tool preference:** try `fs-forge-cli` first and read its output fully. Use raw `gh` (`reference/gh-cookbook.md`) only for what the CLI can't do. Land a hand-written claim file with `apply -f` (`reference/fs-forge-apply.md`), never a `gh` PR.
+**Tool preference:** try `fs-forge-cli` first and read its output fully. Use raw `gh` (`reference/gh-cookbook.md`) only for what the CLI can't do.
 
 ## Common rules
 
@@ -24,7 +24,7 @@ Apply to every invocation, on top of whatever the matched playbook adds:
   `kinds show`; if null, use `reference/fs-forge-discovery.md`. See
   `reference/fs-forge-preflight.md`. If the target exists, tell the client
   and suggest the right action instead (e.g. edit, not create).
-- **Plan → confirm → execute → result.** Show the CLI dry-run/print output, get explicit client approval, then show the applied state. No mutation without approval; deletes need explicit go-ahead. One coherent operation gets one cycle; unrelated requests get separate cycles.
+- **Plan → confirm → execute → result.** Run the CLI dry-run (the command without `--commit`) and show its output. Run with `--commit` only after the client says yes, then show the applied state. No mutation without approval; deletes need explicit go-ahead. One coherent operation gets one cycle; unrelated requests get separate cycles.
 - **Stop on first failure.** Report successes and failures; wait for instructions.
 - **Flag plan-vs-result discrepancies.** Ask whether to investigate or roll back.
 - **Dual-layer errors.** Lead with a client-friendly explanation, followed by technical detail.
