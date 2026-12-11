@@ -46,7 +46,7 @@ re-run `--commit` blindly: inspect that run and the wet PR first.
 
 `edit` fetches repo-level defaults and applies them **after** client changes, filling only unset fields, never overriding intent. It validates the final defaulted document; `--commit` publishes it schema-valid. Preview filled fields with `--show-defaults` (`fs-forge-edit.md`).
 
-**`create` never applies defaults**, with or without `--commit`; output contains only flag-described fields. Preview additions with `create --show-defaults --json` (`org-default` fields; `create-claim.md` Step 3) and tell the client "the platform will also apply: …", distinct from the file. Read-only defaults commands:
+**`create` never applies defaults**, with or without `--commit`; output contains only flag-described fields. Preview additions with `create --show-defaults --json` (`org-default` fields; `../playbooks/create-claim.md` Step 3) and tell the client "the platform will also apply: …", distinct from the file. Read-only defaults commands:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} defaults apply <Kind>-<name>

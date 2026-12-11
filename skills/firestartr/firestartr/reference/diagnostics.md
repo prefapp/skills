@@ -77,7 +77,7 @@ error occurred while executing the Terraform apply operation.`): confirms failur
 
 ## Hydrate-workflow run logs
 
-`{run_id}` is the `runId` in `hydrate --commit` output, or the `databaseId` of the auto-hydrate run (`fs-forge-hydrate.md`). To start a run: `fs-forge-hydrate.md`.
+`{run_id}` is the `runId` in `hydrate --commit` output, or the claim's hydrate run ID from auto-hydrate (`fs-forge-hydrate.md`). To start a run: `fs-forge-hydrate.md`.
 
 ```bash
 gh run view {run_id} --repo {claims_repo} --log-failed
