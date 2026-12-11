@@ -11,21 +11,20 @@ current YAML.
 
 ### Step 2: Discover flags
 
-`create <kind> --help --json` for the target kind (never `edit --help
---json`: see the cookbook's mutation-shared reference).
+`create <kind> --help --json` for the target kind (`../reference/fs-forge-edit.md`).
 
-### Step 3: Dry-run the change
+### Step 3: Plan command
 
-Same command with relevant `--<flag>=<value>` / `--unset <path>`, `--diff`, and always `--show-defaults`. Fix validation errors, show the Claim diff and get approval (`../reference/fs-forge-edit.md`).
+Run the `edit` command from `../reference/fs-forge-edit.md` with Step 2's flags; fix validation errors. The Claim diff is the plan.
 
 > **Check this first:** an unexpected diff, or a rejected `--commit`;
 > see `troubleshooting.md#fs-forge-cli-command-failures`.
 
-### Step 4: Re-run with `--commit`
+### Step 4: `--commit`
 
 See `../reference/fs-forge-mutation-shared.md`'s `--commit` warning.
 
-Array fields (e.g. `members`) **replace**, not append: compute the full desired array from Step 1.
+Array fields (e.g. `members`) replace entirely: rebuild from Step 1 (`../reference/fs-forge-mutation-shared.md`).
 
 ## Team membership (GroupClaim)
 
@@ -36,7 +35,7 @@ Array fields (e.g. `members`) **replace**, not append: compute the full desired 
 - **Remove:** drop entries from current `members` and pass the whole remainder; if empty, use `--unset members`.
 - **List / check:** Step 1's read suffices; no PR.
 
-For several teams, use one `edit` per `GroupClaim`, each with its own dry-run/approval/commit cycle and provision run.
+For several teams, use one `edit` per `GroupClaim`, each with its own loop and provision run.
 
 ## Repository permissions (ComponentClaim)
 
@@ -62,7 +61,7 @@ Rules:
 
 ## TFWorkspaceClaim
 
-Values, module and policy require `--commit` (no offline path); it hydrates, so no manual hydrate after (`../reference/fs-forge-mutation-shared.md`). Create vocabulary: `create-claim.md` TF workspace section.
+Values, module and policy land only via `--commit`, as for create (`create-claim.md` TF workspace section).
 
 - **values:** Step 1 is the current object. Rebuild it from the module's
   `variables.tf` plus the client's changes; pass through the discovered
@@ -75,12 +74,12 @@ Values, module and policy require `--commit` (no offline path); it hydrates, so 
 
 ## Any other field
 
-Any kind: read (Step 1), dry-run, approve, commit. Field kind/level/format: `../reference/reference.md`.
+Any kind: Steps 1-4 above. Field kind/level/format: `../reference/reference.md`.
 
 ## Features (ComponentClaim)
 
-Don't recompute `features[]` by hand: use `features add`/`edit`/`remove`/`list` (`../reference/fs-forge-features.md` → "Feature CRUD"); they target one reference and derive `args.*` flags. For `add`/`edit`/`remove`: dry-run without `--commit` → client approval → `--commit`. `list` is read-only. Use inline `edit --add-feature`/`--remove-feature` only with known valid `args` and no need for schema-derived flags; run `validate` before landing.
+Don't recompute `features[]` by hand: use `features add`/`edit`/`remove`/`list` (`../reference/fs-forge-features.md` → "Feature CRUD"). `list` is read-only; `add`/`edit`/`remove` mutate. Inline `edit --add-feature`/`--remove-feature` only per that file's "Inline, unvalidated alternative" section.
 
 ## Manual fallback
 
-Only if `edit` flags cannot reach the field (e.g. one array-of-objects element without dedicated CRUD, via `.json`): read (`../reference/gh-cookbook.md` → "Read a file"), edit, write the **whole** file preserving everything else, then land it with `apply -f {claim-file} --commit` through `lifecycle` (`../reference/fs-forge-apply.md`); `apply` validates, so skip `validate -f`. Built-in `edit` commit cannot land hand edits.
+Only if `edit` flags cannot reach the field (e.g. one array-of-objects element without dedicated CRUD, via `.json`): read (`../reference/gh-cookbook.md` → "Read a file"), edit, write the **whole** file preserving everything else, then land it with `apply -f {claim-file} --commit` through `lifecycle` (`../reference/fs-forge-apply.md`). Built-in `edit` commit cannot land hand edits.
