@@ -15,17 +15,18 @@ No automated Rego evaluation: PR-verify, the sweep and render CLI never load `.f
 
 ## Validation sweep
 
-`validate-claims.yaml` renders every claim, kind and provider. Eligibility and comparison with PR-verify: `../playbooks/troubleshooting.md#validation-sweep`. Dispatch by ID, not display name (hidden characters):
+`validate-claims.yaml` renders every claim, kind and provider. Eligibility and comparison with PR-verify: `../playbooks/troubleshooting.md#validation-sweep`. Dispatch by ID, not display name (hidden characters).
+
+Reuse the latest run if its `headSha` equals `$LATEST_SHA`, otherwise dispatch fresh. Always dispatch fresh to verify a fix.
 
 ```bash
 gh workflow list --repo {claims_repo} --all               # find the 🔍 Validate Claims workflow + ID
 
-# Reuse a recent run instead of dispatching fresh, if it's new enough:
 LATEST_SHA=$(gh api repos/{claims_repo}/git/ref/heads/main --jq '.object.sha')
 gh run list --repo {claims_repo} --workflow {workflow-id} --limit 1 \
-  --json databaseId,headSha,conclusion,createdAt          # compare headSha to $LATEST_SHA
+  --json databaseId,headSha,conclusion,createdAt
 
-# Otherwise dispatch fresh: no inputs needed, defaults render everything:
+# Dispatch fresh: no inputs needed, defaults render everything:
 gh workflow run {workflow-id} --repo {claims_repo}
 sleep 30
 gh run list --repo {claims_repo} --workflow {workflow-id} --limit 1 \
@@ -33,7 +34,7 @@ gh run list --repo {claims_repo} --workflow {workflow-id} --limit 1 \
 gh run view {run_id} --repo {claims_repo} --log-failed    # the thrown error, verbatim
 ```
 
-Freshness and red/green interpretation: `../playbooks/troubleshooting.md#validation-sweep`.
+Red/green interpretation: `../playbooks/troubleshooting.md#validation-sweep`.
 
 ## Render error shapes
 
@@ -60,7 +61,7 @@ gh pr view {pr} --repo {state_repo} --comments   # same plan/error text, as a st
 
 ## Apply / destroy: check runs + sticky PR comment (post-merge)
 
-Post-merge: GitHub **Check Runs** (`"<Kind> - synth"` / `"<Kind> - apply"` or `"- destroy"`, `KO` on error) and a sticky PR comment ("Apply/Destroy Succeeded/Failed ✅/❌") with raw errors. Terraform and GitHub claims use the same provider machinery.
+Post-merge: GitHub **Check Runs** (`"<Kind> - synth"` / `"<Kind> - apply"` or `"- destroy"`, `KO` on error) and a sticky PR comment ("Apply/Destroy Succeeded/Failed ✅/❌") with raw errors.
 
 ```bash
 gh api --paginate repos/{wet_pr_owner}/{wet_pr_repo}/commits/{merge_sha}/check-runs \
@@ -107,7 +108,7 @@ gh search code '"{ClaimKind}/{claim-name}"' --repo {state_repo} # unknown filena
 |---|---|---|---|
 | Schema validation | AJV message, e.g. `must have required property 'owner'` / `/providers/github must have required property 'privacy'` | `validate -f` 1 · `create --commit` 2 · `edit` 1 | Client-fixable: correct the field |
 | Uniqueness | `Claim already exists: <Kind>-<name>` | `create --commit` 1 | Client-fixable: `edit` instead, or pick a different name |
-| Stale branch | `Branch already exists: fs-forge/<kind>-<name>. Delete it before publishing again.` | 1 | Client-fixable: delete the branch, retry |
+| Stale branch | `Branch already exists: fs-forge/<kind>-<name>. Delete it before publishing again.` | 1 | Client-fixable: `fs-forge-mutation-shared.md`, "The `--commit` warning" |
 | Ambiguous defaults (fatal) | `Multiple claims_defaults.yaml files found: <path1>, <path2>...` | `defaults apply/show/list` 1 | Client-fixable: consolidate to one file |
 | Ambiguous defaults (tolerant) | `Warning: Skipping defaults: Multiple claims_defaults.yaml files found: ...` (stderr) | 0; `edit` continues without defaults | Not a failure |
 | Unknown kind | `No schema found for claim kind: <kind>` | 1 or 2 | Client-fixable if `<kind>` is a typo (`kinds --json`); escalate as a CLI bug if it's a real kind |
