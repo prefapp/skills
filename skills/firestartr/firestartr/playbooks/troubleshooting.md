@@ -43,7 +43,7 @@ Never escalate. Node/network/`npx`: fix and retry, or tell the client and stop (
 
 ## Config & CLI-version resolution
 
-Self-service via `../SKILL.md` Step 1 (`NO_CONFIG`, `NO_MATCH`, `AMBIGUOUS_MATCH`, `NO_AUTH`, pin below target); never escalate except when `npm view @firestartr/fs-forge-cli@{target} version` returns 404: unpublished target is a Prefapp publishing failure.
+Self-service via `../SKILL.md` Step 1 (`NO_CONFIG`, `NO_MATCH`, `AMBIGUOUS_MATCH`, `NO_AUTH`); never escalate except when `npm view @firestartr/fs-forge-cli@{version} version` returns 404: unpublished target is a Prefapp publishing failure.
 
 ## fs-forge-cli command failures
 

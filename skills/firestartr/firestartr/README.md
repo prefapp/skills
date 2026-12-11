@@ -96,7 +96,7 @@ repos over asking.
 
 1. 🔍 **Resolve** — `fs-forge-cli context` reads the config, matches your
    current directory against each organization's registered `paths` (longest
-   prefix wins), and pins down your org, claims repo, and CLI version.
+   prefix wins), and pins down your org and claims repo.
 2. 🧭 **Classify** — your request is mapped to one of its playbooks (create,
    edit, delete, reconcile, browse).
 3. 🛠️ **Execute** — changes land through `fs-forge-cli` when possible, falling

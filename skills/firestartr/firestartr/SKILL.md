@@ -34,12 +34,12 @@ Apply to every invocation, on top of whatever the matched playbook adds:
 **Skill-target CLI version: `3.3.0`**
 
 ```bash
-npx @firestartr/fs-forge-cli@{target} context --json
+npx @firestartr/fs-forge-cli@{version} context --json
 ```
 
-`{target}` is the version above. From the output: `org` → `{org}`;
+`{version}` is the version above. From the output: `org` → `{org}`;
 `repos.claims` → `{claims_repo}`; `repos.stateGithub`, `repos.stateInfra`,
-`repos.catalog` → the other repos; `cli.pinned` → the pin (`null` when unset).
+`repos.catalog` → the other repos.
 
 On error (exit 1; stderr `{"error":{"code","message"}}`):
 - `NO_CONFIG`, `NO_MATCH`, `AMBIGUOUS_MATCH`: run the setup flow in
@@ -48,17 +48,10 @@ On error (exit 1; stderr `{"error":{"code","message"}}`):
 
 Touch no repository until `context` succeeds.
 
-`{version}` = `cli.pinned` if set, else `{target}`:
-- Unset or equal to `{target}`: no question.
-- Pinned below `{target}` (semver): offer to bump the pin to `{target}`
-  (show-before-write). Declined: use the pin only if its `--help` shows `kinds show` and `--create-issue`, `create {kind} --help` shows `--diff` and `--show-defaults`, and `apply --help` shows `--commit`; otherwise stop and tell the client.
-- Pinned above `{target}`: use it and say so.
-- Never ask because npm's `latest` differs.
-
 Emit one line confirming the resolved context, e.g.:
-> `Using org: prefapp-demo (~/work/prefapp) | fs-forge: 3.0.0`
+> `Using org: prefapp-demo (~/work/prefapp) | fs-forge: 3.3.0`
 
-**Completion:** `{org}`, `{claims_repo}`, `{version}`, and `matchedPath` (possibly null). All playbooks and references use these values.
+**Completion:** `{org}`, `{claims_repo}`, and `matchedPath` (possibly null). All playbooks and references use these values.
 
 ## Step 2: Classify the intent
 

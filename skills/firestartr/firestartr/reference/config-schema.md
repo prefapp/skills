@@ -20,7 +20,7 @@ cli_version: 3.0.0
 | `organizations[].state_github_repo` | no | default `state-github` |
 | `organizations[].state_infra_repo` | no | default `state-infra` |
 | `organizations[].catalog_repo` | no | default `catalog` |
-| `cli_version` | no | top-level pin for `@firestartr/fs-forge-cli`, shared by all orgs; `../SKILL.md` Step 1 |
+| `cli_version` | no | top-level pin for `@firestartr/fs-forge-cli`, shared by all orgs; the skill ignores it and uses the skill-target version |
 
 Missing file, relative path, duplicate org, old `organization: { name }` shape, or any invalid entry → `NO_CONFIG`. Never migrate old values silently.
 
