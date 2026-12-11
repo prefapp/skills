@@ -34,4 +34,4 @@ npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
 
 If the field you need isn't exposed by `--help --json` (e.g. editing one
 element inside an array of objects without recomputing the whole array), fall
-back to a hand edit landed with `apply -f` (`edit-claim.md` → "Manual fallback").
+back to a hand edit landed with `apply -f` (`../playbooks/edit-claim.md` → "Manual fallback").
