@@ -100,7 +100,7 @@ repos over asking.
 2. 🧭 **Classify** — your request is mapped to one of its playbooks (create,
    edit, delete, reconcile, browse).
 3. 🛠️ **Execute** — changes land through `fs-forge-cli` when possible, falling
-   back to raw `gh` (manual create-then-PR flows, Terraform discovery) only
+   back to raw `gh` (reads, Terraform discovery) only
    where the CLI can't express them.
 4. 📣 **Report** — you get a plain-language summary in your own terms: repos,
    teams, users, PRs.
