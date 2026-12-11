@@ -31,7 +31,7 @@ Apply to every invocation, on top of whatever the matched playbook adds:
 
 ## Step 1: Resolve the target platform
 
-**Skill-target CLI version: `3.2.0`**
+**Skill-target CLI version: `3.3.0`**
 
 ```bash
 npx @firestartr/fs-forge-cli@{target} context --json

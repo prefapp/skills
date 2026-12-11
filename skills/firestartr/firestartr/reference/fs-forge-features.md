@@ -22,7 +22,11 @@ All four subcommands error if the claim isn't a ComponentClaim.
 npx @firestartr/fs-forge-cli@{version} features add --name <feature> --help --json
 ```
 
-This discovers `args.*` from the Feature's **latest published schema**. The reference's `version`/`ref` pins the claim, not the schema used to validate args.
+`--help --json` lists the `args.*` of the index's current Feature version (it has no claim to read). The schema that parses and validates `args.*` depends on the pin:
+
+- `features edit <component>` without `--version`/`--ref`: the claim's pinned `version`.
+- `features edit --version <v>`: version `<v>`.
+- `--ref` pins: the index's current version.
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} features add <component> \
