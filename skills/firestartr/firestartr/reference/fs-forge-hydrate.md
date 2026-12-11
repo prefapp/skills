@@ -2,26 +2,17 @@
 
 `hydrate` dispatches an existing claim's hydrate workflow and waits for the run. The run opens the state PR; `hydrate` does not merge it.
 
-## When to run it
-
-| Situation | Do |
-|---|---|
-| `create`, `edit` or `apply -f` with `--commit` | nothing: its provision run hydrates |
-| A person merged the claims PR outside the CLI | nothing: `auto-hydrate.yaml` hydrates. Wait on its run ([below](#wait-on-auto-hydrate)) |
-| That PR was labeled `no-auto-hydrate`, came from a fork, or was opened or merged by a bot | `hydrate --commit` |
-| The claim did not change but its state is stale: drift, a failed hydrate run, a new features version | `hydrate --commit` |
-
 ## Hydrate a claim
 
 `<kind>` is the short ID from `kinds --json` or the full `*Claim` name. `<name>` is the claim's name, not its file path; for a group, its normalized slug, not its display name. Run from `context`'s cwd and env (`fs-forge-mutation-shared.md`). The claim must be on the claims repo's default branch.
 
-Dry-run first. It checks the claim exists and prints the workflow and inputs to stderr:
+Without `--commit`, `hydrate` checks the claim exists and prints the workflow and inputs to stderr:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} hydrate <kind> <name>
 ```
 
-Get approval, then re-run with `--commit`. It dispatches on the default branch and waits for the run, then prints JSON with `status` and `runUrl`:
+`--commit` dispatches on the default branch, waits for the run, then prints JSON with `status` and `runUrl`:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} hydrate <kind> <name> --commit
@@ -37,7 +28,9 @@ npx @firestartr/fs-forge-cli@{version} hydrate <kind> <name> --commit
 
 ## Wait on auto-hydrate
 
-Auto-hydrate hydrates the PR's added and modified claims one at a time, modified first, and comments the results on the PR when all are done. Wait for its run, then read the comment:
+`auto-hydrate.yaml` hydrates a claims PR a person merged outside the CLI. It skips a PR labeled `no-auto-hydrate`, from a fork, or opened or merged by a bot: run `hydrate --commit` for those.
+
+It hydrates the PR's added and modified claims one at a time, modified first, and comments the results on the PR when all are done. Wait for its run, then read the comment:
 
 ```bash
 gh run list --repo {claims_repo} --workflow auto-hydrate.yaml --limit 10 \

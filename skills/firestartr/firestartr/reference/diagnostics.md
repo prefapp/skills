@@ -84,7 +84,7 @@ gh run view {run_id} --repo {claims_repo} --log-failed
 ```
 
 `::error::No CR files found for
-claim '<name>' (<kind>). The claim may not exist.`: check name/kind spelling, claims PR merge and, for GroupClaim referencing UserClaim, that the user's state PR merged (`fs-forge-hydrate.md`, users before groups). A group run's `Claim UserClaim-<name> not found` is the same cause.
+claim '<name>' (<kind>). The claim may not exist.`: check name/kind spelling, claims PR merge and, for GroupClaim referencing UserClaim, users before groups (`fs-forge-hydrate.md`).
 
 ## Claim ↔ state cross-referencing
 

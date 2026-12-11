@@ -58,11 +58,10 @@ PR-verify is an Actions run, not a check-run/PR-comment step; read its log (`../
 
 `::error::No CR files found for claim '<name>' (<kind>). The claim may not
 exist.` → client-fixable: check name/kind spelling and that the defining PR
-merged. A GroupClaim referencing a user whose state PR hasn't merged fails the
-same way: `hydrate` the user, wait for its state PR to merge, then retry the
-group (`../reference/fs-forge-hydrate.md`). No state PR after a person merged a
-claims PR: that PR's auto-hydrate run owns it; wait on it before hydrating
-(same page). Any other failed step: read it once
+merged. A GroupClaim naming a user whose state PR hasn't merged fails the same
+way (`../reference/fs-forge-hydrate.md`, users before groups). No state PR
+after a person merged a claims PR: wait on its auto-hydrate run (same page).
+Any other failed step: read it once
 (`../reference/diagnostics.md`); a recognized fs-forge/render shape is
 client-fixable, anything else escalates.
 

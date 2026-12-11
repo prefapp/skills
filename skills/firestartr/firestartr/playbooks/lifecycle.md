@@ -22,8 +22,7 @@ See `../reference/fs-forge-mutation-shared.md`'s `--commit` warning. After provi
 
 ### Step 3: Report the outcome
 
-Don't poll, hydrate or merge the wet PR yourself; `--commit` did it. Check the dispatched `provision-claim.yaml` run and link the audit issue. Manual hydrate only if the client explicitly asks (`../reference/fs-forge-hydrate.md`).
-
+Don't poll, hydrate or merge the wet PR yourself; `--commit` did it. Check the dispatched `provision-claim.yaml` run and link the audit issue.
 If the output says `No wet PR found for this claim; skipping check watch.`, no
 checks were watched: don't report them as passed. Run
 `npx @firestartr/fs-forge-cli@{version} watch-checks <Kind>-<name> --current --json`

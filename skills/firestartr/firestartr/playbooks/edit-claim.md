@@ -32,7 +32,7 @@ Array fields (e.g. `members`) **replace**, not append: compute the full desired 
 `members` is a **root-level** array of `user:{username}` references, never under
 `providers.github`, never under `spec`.
 
-- **Add:** append `user:{name}` to current `members` and pass the **whole** array. Each user needs a UserClaim with its state PR merged (`../reference/fs-forge-hydrate.md`); if absent, create it first and let its `--commit` run finish before editing the group.
+- **Add:** append `user:{name}` to current `members` and pass the **whole** array. Each user needs a provisioned UserClaim (`../reference/fs-forge-hydrate.md`, users before groups); if absent, create it first.
 - **Remove:** drop entries from current `members` and pass the whole remainder; if empty, use `--unset members`.
 - **List / check:** Step 1's read suffices; no PR.
 
