@@ -50,9 +50,7 @@ Warn the client: only a mismatch persisting **after** hydration and state-PR mer
 | missing state | claim exists, no state resource | hydrate (kind + name) |
 | orphaned | state resource with no claim | claim was deleted; prune via delete flow |
 
-> **Check this first:** rule out the un-hydrated trap above first. Genuine
-> drift after hydration: see
-> `troubleshooting.md#terraform-apply--operator-reconciliation-post-merge`.
+> Genuine drift after hydration: `troubleshooting.md#terraform-apply--operator-reconciliation-post-merge`.
 
 ## Full alignment sweep
 
@@ -62,7 +60,3 @@ For a whole-org check, resolve every state resource to its claim and tabulate:
 |---|---|---|---|---|---|---|
 
 Flag missing state for a live claim and orphaned resources.
-
-## Freshness
-
-Catalog and state hydrate on a schedule (catalog every 6h). If the latest claim commit is newer, note the lag and offer hydration; don't report stale data as drift.
