@@ -8,7 +8,7 @@
 npx @firestartr/fs-forge-cli@{version} create <kind> --help --json
 ```
 
-Read `.flags[]` and `relationships` from the returned `CommandHelpJson` (schema: `npx @firestartr/fs-forge-cli@{version} schema show CommandHelpJson`). Prefer the command's own description, translated to client terms. **Never hardcode schema-field flags**: pass the discovered `path` as `--<path>=<value>`. Repeated `multiple` flags replace the whole array; read and rebuild it first.
+Read `.flags[]` and `relationships` from the returned `CommandHelpJson` (schema: `npx @firestartr/fs-forge-cli@{version} schema show CommandHelpJson`). Prefer the command's own description, translated to client terms. **Never hardcode schema-field flags**: pass the discovered `path` as `--<path>=<value>`. Array fields replace entirely: repeated `multiple` flags replace the whole array, so read the current array and rebuild it first.
 
 ## `{org}` passthrough: the kind's org flag
 
@@ -20,7 +20,7 @@ npx @firestartr/fs-forge-cli@{version} kinds show <kind> --json | jq -r '.orgFie
 
 ## The `--commit` warning
 
-`create`/`edit`/`apply -f --commit` creates a branch, commits the claim, opens the PR and dispatches `provision-claim.yaml`, which waits for verify, merges, dispatches and waits for hydration when applicable, and merges the wet PR. Never use before client approval or follow with manual hydration. For status, check the dispatched run; trigger a separate manual hydrate (`fs-forge-hydrate.md`) only if explicitly requested.
+`create`/`edit`/`apply -f --commit` creates a branch, commits the claim, opens the PR and dispatches `provision-claim.yaml`, which waits for verify, merges, dispatches and waits for hydration when applicable, and merges the wet PR. Never follow with manual hydration. For status, check the dispatched run; trigger a separate manual hydrate (`fs-forge-hydrate.md`) only if explicitly requested.
 
 Every `--commit` except `hydrate`'s, which takes neither `--issue` nor `--create-issue`, carries an audit issue:
 

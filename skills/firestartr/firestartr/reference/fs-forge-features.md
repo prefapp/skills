@@ -59,7 +59,7 @@ npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
   --add-feature 'name#main:{"enabled":true}' --remove-feature other-name --commit
 ```
 
-Form: `name@version:{...}` or `name#ref:{...}`; the colon and JSON object are required, including `{}` for no args. Inline flags do **not** fetch or validate the Feature schema: run `validate` before landing (`--refresh` for the latest schema).
+Form: `name@version:{...}` or `name#ref:{...}`; the colon and JSON object are required, including `{}` for no args. Inline flags do not fetch or validate the Feature schema (see "Validating Feature args").
 
 ## Validating Feature args
 

@@ -20,7 +20,7 @@ Render live claims-repo ownership/grouping relations, not the hydrated catalog:
 npx @firestartr/fs-forge-cli@{version} discovery map
 ```
 
-Network-bound: downloads one claims-repo tarball and needs auth like `edit`. Recognizes only `owner`, `maintainedBy`, `platformOwner`, `subComponentOf`, `system`, `domain`, `parent`, `children`, and `members`; never API references or inline Features. Prefer it for topology when the catalog may be stale (~6h hydration lag).
+Network-bound: downloads one claims-repo tarball and needs auth like `edit`. Recognizes only `owner`, `maintainedBy`, `platformOwner`, `subComponentOf`, `system`, `domain`, `parent`, `children`, and `members`; never API references or inline Features. Prefer it for topology when the catalog may be stale (`../playbooks/catalog.md` Freshness).
 
 Options: `discovery map --help --json`. Use `--json` when the result feeds another step; its `RelationGraph` schema is available via `schema show RelationGraph` (`fs-forge-cookbook.md`).
 

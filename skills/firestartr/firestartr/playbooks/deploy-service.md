@@ -70,14 +70,14 @@ For each step in `plan`'s order:
 
 ### Path B: Land via `app apply` (only on explicit request)
 
-Confirm approval of Step 3's plan, then run:
+Run:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} app apply --inputs {inputs-file} \
   --create-issue --issue-title "{goal}" --issue-body "{what the client asked for}"
 ```
 
-Write `--issue-title` and `--issue-body` in client terms (never "claim"). If an earlier attempt opened issue `{N}`, pass `--issue {N}` instead (`../reference/fs-forge-mutation-shared.md`). Add `--no-wait`, `--timeout <seconds>`, or `--org-plan free|paid` only when needed or requested.
+Issue-text rules and reusing an issue (`--issue {N}`): `../reference/fs-forge-mutation-shared.md`. Add `--no-wait`, `--timeout <seconds>`, or `--org-plan free|paid` only when needed or requested.
 
 `app apply` lands Step 1 claims through the provision workflow, then opens the Step 2 and Step 3 PRs without merging them. Tell the client to merge the opened PRs in order: `{org}/.firestartr` first, then `app-<app>`, then the Service repo PR.
 

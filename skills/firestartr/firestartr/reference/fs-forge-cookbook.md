@@ -56,4 +56,4 @@ npx @firestartr/fs-forge-cli@{version} validate -f {claim-file}
 fs-forge validates schema, types, enum constraints, and attached Feature
 `args` (`fs-forge-features.md`). It does **not** check
 cross-claim references, duplicates, or naming rules: those are the skill's
-responsibility (see the validation split in `reference.md`).
+responsibility.

@@ -4,7 +4,7 @@
 
 ## Land a claim file
 
-`apply` runs the same validation as `validate -f`; don't run `validate` first. Dry-run:
+`apply` runs the same validation as `validate -f`; don't run `validate` first. Without `--commit`:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} apply -f {claim-file} [--path {path}]
@@ -31,6 +31,6 @@ Required for a new SecretsClaim or TFWorkspaceClaim: a normalized `claims/.../{n
 
 The CLI publishes its own serialized form of the file, so the file's comments and key order are not kept.
 
-## Dry-run output
+## Output without `--commit`
 
 The claim goes to stdout. The target goes to stderr, as `Would create <Kind>-<name> at <path>` or `Would update <Kind>-<name> at <path>`, only when the claims repo can be read. If it cannot, stderr says `Could not read the claims repo: ...`, or prints nothing when no org resolves. Without the target line, create versus update is unknown.
