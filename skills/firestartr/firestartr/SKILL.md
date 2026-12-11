@@ -11,7 +11,7 @@ Translate the client's request and report results in their terms; never say "cla
 **Asking the client:** use `grilling` if available: one question at a time,
 each with a recommended answer. Prefer exploring the repos over asking.
 
-**Tool preference:** try `fs-forge-cli` first and read its output fully. Use raw `gh` (`reference/gh-cookbook.md`) only for what the CLI can't do.
+**Tool preference:** try `fs-forge-cli` first and read its output fully. Use raw `gh` (`reference/gh-cookbook.md`) only for what the CLI can't do. Land a hand-written claim file with `apply -f` (`reference/fs-forge-apply.md`), never a `gh` PR.
 
 ## Common rules
 
@@ -31,7 +31,7 @@ Apply to every invocation, on top of whatever the matched playbook adds:
 
 ## Step 1: Resolve the target platform
 
-**Skill-target CLI version: `3.2.0`**
+**Skill-target CLI version: `3.3.0`**
 
 ```bash
 npx @firestartr/fs-forge-cli@{target} context --json
@@ -51,7 +51,7 @@ Touch no repository until `context` succeeds.
 `{version}` = `cli.pinned` if set, else `{target}`:
 - Unset or equal to `{target}`: no question.
 - Pinned below `{target}` (semver): offer to bump the pin to `{target}`
-  (show-before-write). Declined: use the pin only if its `--help` shows `kinds show` and `--create-issue`, and `create {kind} --help` shows `--diff` and `--show-defaults`; otherwise stop and tell the client.
+  (show-before-write). Declined: use the pin only if its `--help` shows `kinds show` and `--create-issue`, `create {kind} --help` shows `--diff` and `--show-defaults`, and `apply --help` shows `--commit`; otherwise stop and tell the client.
 - Pinned above `{target}`: use it and say so.
 - Never ask because npm's `latest` differs.
 
@@ -92,6 +92,5 @@ Ask one clarifying question if the intent is ambiguous.
 
 Read the chosen `playbooks/` or `reference/` files. If a todo-list tool is available, copy the playbooks' numbered steps before executing any. Follow them end to end; read their `reference/` pointers on demand.
 
-**Completion:** the change is landed: fs-forge-managed (`--commit`
-dispatched and reported) or manual (PR merged; hydrated and state PR merged when applicable),
+**Completion:** the change is landed (`--commit` dispatched and reported)
 or the question is answered, and the client has a plain-language summary.
