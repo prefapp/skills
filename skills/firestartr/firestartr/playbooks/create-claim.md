@@ -1,6 +1,6 @@
 # Create Claim Playbook
 
-Author with `create`; land via `lifecycle` (`--commit` now or offline file to manual flow). Policy: `../reference/reference.md`; kind facts: `kinds show <id> --json`. Read `../reference/fs-forge-cookbook.md` before invoking fs-forge.
+Author with `create`; land via `lifecycle` (`--commit` now, or the offline file through `apply -f`). Policy: `../reference/reference.md`; kind facts: `kinds show <id> --json`. Read `../reference/fs-forge-cookbook.md` before invoking fs-forge.
 
 Ask the client only for what you can't infer or default.
 
@@ -60,7 +60,7 @@ Fix errors before proceeding.
 The plan is Step 3's fields by origin: what the client set, what the schema and CLI fill, and what the platform will also apply (`org-default`).
 
 - **Landing now:** hand the approved Step 3 command, without `--show-defaults --json`, to `lifecycle`'s fs-forge-managed flow for its single `--commit` run; rerun **without redirect** to show output and provisioning URL.
-- **Offline artifact:** hand Step 3's validated `{preview-file}` to `lifecycle`'s manual flow.
+- **Offline artifact:** hand Step 3's validated `{preview-file}` to `lifecycle`'s `apply -f` route (`../reference/fs-forge-apply.md`); for `requiresPath: true` kinds pass `--path`.
 
 ## Repository → ComponentClaim
 

@@ -24,7 +24,7 @@ Apply to every invocation, on top of whatever the matched playbook adds:
   `kinds show`; if null, use `reference/fs-forge-discovery.md`. See
   `reference/fs-forge-preflight.md`. If the target exists, tell the client
   and suggest the right action instead (e.g. edit, not create).
-- **Plan → confirm → execute → result.** Show the CLI dry-run/print output, get explicit client approval, then show the applied state. No mutation without approval; deletes need explicit go-ahead. One coherent operation gets one cycle; unrelated requests get separate cycles.
+- **Plan → confirm → execute → result.** Run the CLI dry-run (the command without `--commit`) and show its output. Run with `--commit` only after the client says yes, then show the applied state. No mutation without approval; deletes need explicit go-ahead. One coherent operation gets one cycle; unrelated requests get separate cycles.
 - **Stop on first failure.** Report successes and failures; wait for instructions.
 - **Flag plan-vs-result discrepancies.** Ask whether to investigate or roll back.
 - **Dual-layer errors.** Lead with a client-friendly explanation, followed by technical detail.
@@ -34,12 +34,12 @@ Apply to every invocation, on top of whatever the matched playbook adds:
 **Skill-target CLI version: `3.3.0`**
 
 ```bash
-npx @firestartr/fs-forge-cli@{target} context --json
+npx @firestartr/fs-forge-cli@{version} context --json
 ```
 
-`{target}` is the version above. From the output: `org` → `{org}`;
+`{version}` is the version above. From the output: `org` → `{org}`;
 `repos.claims` → `{claims_repo}`; `repos.stateGithub`, `repos.stateInfra`,
-`repos.catalog` → the other repos; `cli.pinned` → the pin (`null` when unset).
+`repos.catalog` → the other repos.
 
 On error (exit 1; stderr `{"error":{"code","message"}}`):
 - `NO_CONFIG`, `NO_MATCH`, `AMBIGUOUS_MATCH`: run the setup flow in
@@ -48,17 +48,10 @@ On error (exit 1; stderr `{"error":{"code","message"}}`):
 
 Touch no repository until `context` succeeds.
 
-`{version}` = `cli.pinned` if set, else `{target}`:
-- Unset or equal to `{target}`: no question.
-- Pinned below `{target}` (semver): offer to bump the pin to `{target}`
-  (show-before-write). Declined: use the pin only if its `--help` shows `kinds show` and `--create-issue`, and `create {kind} --help` shows `--diff` and `--show-defaults`; otherwise stop and tell the client.
-- Pinned above `{target}`: use it and say so.
-- Never ask because npm's `latest` differs.
-
 Emit one line confirming the resolved context, e.g.:
-> `Using org: prefapp-demo (~/work/prefapp) | fs-forge: 3.0.0`
+> `Using org: prefapp-demo (~/work/prefapp) | fs-forge: 3.3.0`
 
-**Completion:** `{org}`, `{claims_repo}`, `{version}`, and `matchedPath` (possibly null). All playbooks and references use these values.
+**Completion:** `{org}`, `{claims_repo}`, and `matchedPath` (possibly null). All playbooks and references use these values.
 
 ## Step 2: Classify the intent
 
@@ -92,6 +85,5 @@ Ask one clarifying question if the intent is ambiguous.
 
 Read the chosen `playbooks/` or `reference/` files. If a todo-list tool is available, copy the playbooks' numbered steps before executing any. Follow them end to end; read their `reference/` pointers on demand.
 
-**Completion:** the change is landed: fs-forge-managed (`--commit`
-dispatched and reported) or manual (PR merged; hydrated and state PR merged when applicable),
+**Completion:** the change is landed (`--commit` dispatched and reported)
 or the question is answered, and the client has a plain-language summary.

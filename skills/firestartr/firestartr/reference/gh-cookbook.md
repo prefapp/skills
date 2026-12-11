@@ -8,49 +8,6 @@ Prefer a host-provided composite tool when the playbook names one; otherwise use
 gh api repos/{claims_repo}/contents/{path} --jq '.content' | base64 -d
 ```
 
-Get a file's blob SHA (needed to update it):
-
-```bash
-gh api repos/{claims_repo}/contents/{path} --jq '.sha'
-```
-
-## Branch from main
-
-```bash
-BASE_SHA=$(gh api repos/{claims_repo}/git/ref/heads/main --jq '.object.sha')
-gh api repos/{claims_repo}/git/refs -f ref="refs/heads/{branch}" -f sha="$BASE_SHA"
-```
-
-## Create or update a file on the branch
-
-Build the YAML, base64-encode it, PUT it. Omit `-f sha=` when creating a new file;
-include it (the current blob SHA) when updating an existing one.
-
-```bash
-CONTENT=$(cat <<'EOF' | base64 -w0
-{full yaml body}
-EOF
-)
-gh api repos/{claims_repo}/contents/{path} -X PUT \
-  -f message="{message}" \
-  -f content="$CONTENT" \
-  -f branch="{branch}" \
-  -f sha="$FILE_SHA"     # updates only
-```
-
-Always write the **complete** file: a PUT replaces it wholesale. Preserve every
-existing field when editing.
-
-## Open and merge the PR
-
-```bash
-gh pr create --repo {claims_repo} --base main --head {branch} \
-  --title "{title}" --body "{body}"
-gh pr merge {pr} --repo {claims_repo} --squash --auto
-```
-
-If merge fails with "Base branch was modified", wait 3–5s and retry.
-
 ## Trigger hydration and wait
 
 Each kind has its **own** hydrate workflow, and workflows take different
@@ -60,7 +17,7 @@ inputs. Read them from the registry:
 npx @firestartr/fs-forge-cli@{version} kinds show <id> --json   # hydration.{workflow,key,inputs}, stateRepo
 ```
 
-`hydration: null` means no hydrate workflow (`../playbooks/lifecycle.md` Step 5). Dispatch by `hydration.workflow`, a
+`hydration: null` means no hydrate workflow. Dispatch by `hydration.workflow`, a
 file name: display names carry emoji prefixes, so never match on them.
 `hydration.key` is the input that takes the claim name; `hydration.inputs` lists
 every input the workflow accepts.
@@ -98,14 +55,3 @@ gh api repos/prefapp/tfm/tags --paginate --jq '.[].name' | grep '^{module}-v' | 
 
 Build the `module` field as:
 `git::https://github.com/prefapp/tfm.git//modules/{module}?ref={module}-vX.Y.Z`
-
-## Merge the resulting state PR
-
-Hydration opens a PR on the kind's **state repo** (`stateRepo` in `kinds show`, resolved to `{state_repo}` from `../SKILL.md` Step 1).
-GitHub-claim hydrate auto-merges it; Secrets and TFWorkspace default to
-`automerge: false`, so you **must** merge it.
-
-```bash
-gh pr list --repo {state_repo} --limit 5
-gh pr merge {pr} --repo {state_repo} --squash
-```

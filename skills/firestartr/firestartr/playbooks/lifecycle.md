@@ -1,12 +1,12 @@
 # Lifecycle Playbook
 
-All mutations land here. `create-claim`/`edit-claim` supply the body; bash: `../reference/gh-cookbook.md`. Immediate landing uses **fs-forge-managed** (`create`/`edit --commit`); offline create or `gh` edit fallback uses **manual**. The client chooses the create ending.
+All mutations land here. `create-claim`/`edit-claim` supply the body. Landing uses **fs-forge-managed**: `create`/`edit --commit`, or `apply -f --commit` for a hand-written file (offline create or hand edit). The client chooses the create ending.
 
 ## Governance
 
 Apply `../SKILL.md` Common rules. **PR-only; never commit to `main`**: branch → PR → merge. Host composite tools (`create_claim_pr`, `github_create_pr_with_changes`, `github_propose_changes_dry_run`) are fallbacks when `fs-forge-cli`/`gh` cannot cover a task.
 
-## fs-forge-managed flow (`create`/`edit --commit`)
+## fs-forge-managed flow (`create`/`edit`/`apply -f --commit`)
 
 ### Step 1: Dry-run
 
@@ -14,13 +14,15 @@ Apply `../SKILL.md` Common rules. **PR-only; never commit to `main`**: branch �
 
 **create:** the previously shown `create --show-defaults --json` fields (no `--commit`) are the plan (`create-claim.md` Step 3).
 
+**hand-written file** (offline create or hand edit): first check that every `user:` / `group:` / `system:` / `domain:` / `ref:secretsclaim:` reference points at an existing claim and that the name matches `^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$`, ≤63 chars (`../reference/reference.md`). Then `apply -f` without `--commit` (`../reference/fs-forge-apply.md`); for a hand edit, the plan also includes what changed from the claim read before editing.
+
 ### Step 2: Re-run with `--commit` and the audit-issue flags
 
 See `../reference/fs-forge-mutation-shared.md`'s `--commit` warning. After provisioning, it watches wet (state-repo) PR checks until finished; `--no-wait-for-checks` skips that.
 
 ### Step 3: Report the outcome
 
-Don't poll, hydrate or merge the wet PR yourself; `--commit` did it. Check the dispatched `provision-claim.yaml` run and link the audit issue. Manual hydrate only if the client explicitly asks (manual flow Step 5).
+Don't poll, hydrate or merge the wet PR yourself; `--commit` did it. Check the dispatched `provision-claim.yaml` run and link the audit issue. Manual hydrate only if the client explicitly asks (`../reference/gh-cookbook.md` → "Trigger hydration and wait").
 
 If the output says `No wet PR found for this claim; skipping check watch.`, no
 checks were watched: don't report them as passed. Run
@@ -35,49 +37,6 @@ On either result, reopen the issue the merged claim PR closed: `gh issue reopen 
 Failed run: `troubleshooting.md#symptom-lookup-start-here` routes PR-verify, hydrate, plan, state-PR merge or apply failures.
 
 Failure and retry: `../reference/fs-forge-mutation-shared.md`'s `--commit` warning; unexplained CLI errors: `troubleshooting.md#fs-forge-cli-command-failures`.
-
-## Manual flow (`create` without `--commit`, or a `gh`-based edit fallback)
-
-### Step 0: Capture the goal as an issue
-
-Before touching branches, open it in the claims repo, in client terms (not "claim"). Reference the issue number in the PR (`Closes #N`).
-
-```bash
-gh issue create --repo {claims_repo} --title "{goal}" --body "{what the client asked for}"
-```
-
-### Step 1: Validate the generated or updated file before opening the PR
-
-- Schema: run `npx @firestartr/fs-forge-cli@{version} validate -f {claim-file}` (see `../reference/fs-forge-cookbook.md`).
-- References: every `user:` / `group:` / `system:` / `domain:` /
-  `ref:secretsclaim:` points at an existing claim.
-- Naming: matches `^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$`, ≤63 chars (see `../reference/reference.md`).
-- Uniqueness: on create, if a claim of that kind/name exists, stop and tell the client it would duplicate it.
-
-### Step 2: Branch from main
-
-### Step 3: Write the full file on the branch (create or update)
-
-Offline create: PUT validated `{preview-file}` to `claims/{claimsDirectory}/{name}.yaml`; for `requiresPath: true`, use the destination from `create-claim.md` Step 3 (`../reference/gh-cookbook.md`).
-
-### Step 4: Open the PR, show it to the client, merge it (squash)
-
-### Step 5: Hydrate
-
-If `kinds show <id> --json` reports `hydration: null`, skip Steps 5-6: for `catalogOnly: true`, claims-index regenerates `claims-map.json` on merge; otherwise no workflow hydrates the claim, so report the change as unconfirmed (`../reference/diagnostics.md`). If `hydration` is set, dispatch its workflow (`../reference/gh-cookbook.md`) and wait for `conclusion: success`.
-- When a create adds a user and references it elsewhere (e.g. a team), hydrate the `UserClaim` **first**, then the dependent claim.
-
-Failed/timed-out run: `troubleshooting.md#hydrate-workflow-dispatchexecution`.
-
-### Step 6: Merge the state PR
-
-That hydration opened a PR on the kind's `stateRepo` (`kinds show`, resolved via Step 1's repos): GitHub-claim hydrate usually auto-merges it; Secrets and TFWorkspace need you to merge it.
-
-PR won't merge: `troubleshooting.md#state-pr-merge`.
-
-### Step 7: Report the landed change to the client in plain terms
-
-When hydration is required, the platform won't reconcile until it succeeds and its state PR merges. Do not stop early.
 
 ## Delete flow
 

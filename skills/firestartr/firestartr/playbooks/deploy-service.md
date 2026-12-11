@@ -15,8 +15,6 @@ Confirm from the request and Step 1 discovery before planning. Stop and state wh
 
 ## Step 1: Discover platform candidates
 
-If `npx @firestartr/fs-forge-cli@{version} app --help` fails (an older retained pin has no `app` commands), stop and offer to bump the pin to `{target}` (`../SKILL.md` Step 1).
-
 Treat the named service repo as `<service>`. Propose `<app> = <service>` and confirm in one line unless the client already named both.
 
 ```bash

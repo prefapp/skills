@@ -1,6 +1,6 @@
 # Edit Claim Playbook
 
-Change an existing claim via `fs-forge edit` (`../reference/fs-forge-edit.md`), then `lifecycle`. Use manual `gh` edit only when `edit` flags cannot reach a field.
+Change an existing claim via `fs-forge edit` (`../reference/fs-forge-edit.md`), then `lifecycle`. Hand-edit the file and land it with `apply -f` only when `edit` flags cannot reach a field.
 
 ## Primary flow: `fs-forge edit`
 
@@ -83,4 +83,4 @@ Don't recompute `features[]` by hand: use `features add`/`edit`/`remove`/`list` 
 
 ## Manual fallback
 
-Only if `edit` flags cannot reach the field (e.g. one array-of-objects element without dedicated CRUD, via `.json`): read (`../reference/gh-cookbook.md` → "Read a file"), edit, write the **whole** file preserving everything else, validate (`npx @firestartr/fs-forge-cli@{version} validate -f {claim-file}`), then land via `lifecycle` manual flow. Built-in `edit` commit cannot land hand edits.
+Only if `edit` flags cannot reach the field (e.g. one array-of-objects element without dedicated CRUD, via `.json`): read (`../reference/gh-cookbook.md` → "Read a file"), edit, write the **whole** file preserving everything else, then land it with `apply -f {claim-file} --commit` through `lifecycle` (`../reference/fs-forge-apply.md`); `apply` validates, so skip `validate -f`. Built-in `edit` commit cannot land hand edits.
