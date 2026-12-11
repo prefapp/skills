@@ -30,12 +30,9 @@ Check signal legibility (does the GitHub signal name a cause? Stop digging after
 
 `validate-claims.yaml` renders the whole repo; PR-verify renders only touched claims except on deletes. Use this last resort before escalating, never first, only when the surface's own check doesn't explain PR-verify/render denial, hydrate dispatch/execution, claim-traceable-but-unclear Terraform apply/operator reconciliation, or `--commit` uniqueness/stale-branch failures.
 
-Read the latest run; reuse it if newer than the latest claims-repo commit, otherwise dispatch fresh. Always dispatch fresh to verify a fix. No client approval needed, but say it is running: it checks out multiple repos and takes minutes.
+Reuse, dispatch, wait and read commands, plus the render error-shape table: `../reference/diagnostics.md#validation-sweep`. No client approval needed, but say it is running: it checks out multiple repos and takes minutes.
 
 Green confirms the whole repo; red identifies only the first broken claim. Fix it, re-dispatch and report each round; one pass is not exhaustive.
-
-Dispatch/wait/read commands and the render error-shape table:
-`../reference/diagnostics.md#validation-sweep`.
 
 ## Environment & tooling
 
@@ -52,18 +49,11 @@ messages, exit codes, and the verdict table: `../reference/diagnostics.md`.
 
 ## PR-verify / render-pipeline denial
 
-PR-verify is an Actions run, not a check-run/PR-comment step; read its log (`../reference/diagnostics.md`). No automated Rego-policy evaluation or separate policy denial exists. Render errors (broken reference or naming collision) differ from fs-forge-cli errors: `validate` is schema-only and never runs during render. Recognized shape → client-fixable; otherwise escalate.
+PR-verify is an Actions run: read its log (`../reference/diagnostics.md`). Render errors differ from fs-forge-cli errors. Recognized shape → client-fixable; otherwise escalate.
 
 ## Hydrate-workflow dispatch/execution
 
-`::error::No CR files found for claim '<name>' (<kind>). The claim may not
-exist.` → client-fixable: check name/kind spelling and that the defining PR
-merged. A GroupClaim naming a user whose state PR hasn't merged fails the same
-way (`../reference/fs-forge-hydrate.md`, users before groups). No state PR
-after a person merged a claims PR: wait on its auto-hydrate run (same page).
-Any other failed step: read it once
-(`../reference/diagnostics.md`); a recognized fs-forge/render shape is
-client-fixable, anything else escalates.
+`No CR files found for claim '<name>' (<kind>)` → client-fixable (causes: `../reference/diagnostics.md` → Hydrate-workflow run logs). No state PR after a person merged a claims PR: wait on its auto-hydrate run (`../reference/fs-forge-hydrate.md`). Any other failed step: read it once (`../reference/diagnostics.md`); a recognized fs-forge/render shape is client-fixable, anything else escalates.
 
 ## Terraform plan status check (pre-merge)
 
@@ -80,10 +70,10 @@ Read `terraform_plan` check-run `output.summary` for the verbatim plan/error on 
 - Value **traceable to claim fields** (invalid enum, name collision, quota tied to requested size, described resource) → client-fixable; identify the field.
 - **auth/permissions/provider-internal/state-lock/network** or bare provider/Terraform crash without claim-traceable value → escalate.
 
-Read sticky PR comment / check-run `output.summary` first (`../reference/diagnostics.md`). CR `.status.conditions` confirms failure, not cause. GitHub-claim kinds use the same check-run pair and sticky comment, not a cluster-only failure class.
+Read the sticky PR comment / check-run `output.summary` first (`../reference/diagnostics.md`).
 
 > **Deleted claims:** `watch-checks` doesn't report destroy results; verify with `lifecycle.md` delete flow Step 4.
 
 ## Read-only playbooks' own failure modes
 
-Before calling a failure real, check `catalog.md` Freshness (catalog hydrates ~6h) or `reconciliation.md`'s un-hydrated trap (open state PR or claim newer than state). Only mismatch after hydration and state-PR merge is genuine drift; use the apply/reconciliation section above.
+Check `catalog.md` Freshness and `reconciliation.md`'s un-hydrated trap first. Genuine drift: the apply/reconciliation section above.

@@ -5,9 +5,9 @@ without requiring them to know features exist or what they're called.
 
 ## Triggers
 
-1. **Create flows.** Before showing the plan for approval, check
-   whether the user's description implies features they haven't explicitly
-   requested; suggest them first.
+1. **Create flows.** While building the plan, check whether the user's
+   description implies features they haven't explicitly requested; suggest
+   them first.
 2. **Standalone.** The user describes a capability (e.g. "I want Docker
    CI/CD") without naming a feature.
 
@@ -46,9 +46,9 @@ this session.
 ### Step 6: Configure args (if accepted)
 
 Ask for values the schema doesn't default well for the user's context, one
-at a time with a recommended default. `features add --name <feature>
---help --json` gives full `args.*` FlagSpecs under `.flags[]`. Then follow
-Common rules in `../SKILL.md`.
+at a time with a recommended default. The `args.*` flags:
+`../reference/fs-forge-features.md` → "Add / edit". Then run the workflow in
+`../SKILL.md`.
 
 ## Multiple features
 

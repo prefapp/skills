@@ -24,23 +24,13 @@ GitHub-backed kinds) `providers.github.name`: GitHub teams accept Unicode.
 
 ## Validation split
 
-`validate` checks schema and Feature args, not cross-claim references, uniqueness, or naming normalization. The skill checks those before landing (`../playbooks/create-claim.md`, `../playbooks/lifecycle.md`).
+`validate` is schema-only (`fs-forge-cookbook.md`); the skill checks references, uniqueness and naming normalization before landing (`../playbooks/create-claim.md`, `../playbooks/lifecycle.md`).
 
 ## Default flag values for new claims
 
-These are the skill's own portable, baked-in per-kind recommendations: a
-fallback starting point for `create`, not a live mirror of any org's actual
-configuration. For the org's real, current repo-level claim defaults
-(auto-applied by `edit`, previewable for `create`; see
-`fs-forge-mutation-shared.md`'s "Claim defaults" section), run
-`npx @firestartr/fs-forge-cli@{version} defaults show <kind>`.
+A fallback starting point for `create`, not a live mirror of any org's configuration. The org's real defaults: `npx @firestartr/fs-forge-cli@{version} defaults show <kind>` (`fs-forge-mutation-shared.md`, "Claim defaults").
 
-These are logical claim-field values, not literal CLI flag names. Map them to the
-matching FlagSpec paths and use each returned `path` when calling
-`npx @firestartr/fs-forge-cli@{version} create`.
-All default `version: "1.0"`. The `{org}` flag value (see
-`fs-forge-mutation-shared.md`) comes from `../SKILL.md` Step 1 and is passed to the
-kind's `orgField` flag.
+Logical claim-field values: map them onto the flag paths discovered per `fs-forge-mutation-shared.md`; the `{org}` flag value comes from `../SKILL.md` Step 1. All default `version: "1.0"`.
 
 - **ComponentClaim**: `type: service`, `lifecycle: production`,
   `system: system:default-system` (never `system:firestartr` unless the client
@@ -69,11 +59,8 @@ pick per claim.
 
 - **`remote`**: pull a module from git. `prefapp/tfm` is Prefapp's own
   module repo: public (Apache-2.0), actively maintained, usable by anyone,
-  not a mandatory dependency. Discover, never guess (commands in
-  `gh-cookbook.md`): list `modules/`, read the module's `variables.tf` for
-  inputs, pin the latest per-module release tag (`{module}-vX.Y.Z`).
-
-  `module: git::https://github.com/prefapp/tfm.git//modules/{module}?ref={module}-vX.Y.Z`
+  not a mandatory dependency. Discover, never guess, and build the `module`
+  string with `gh-cookbook.md` → "Discover Terraform modules".
 
 - **`inline`**: raw Terraform HCL directly in `module`; no external repo,
   no discovery step.
@@ -82,10 +69,6 @@ Common intent → module / `resourceType`: S3 bucket → `aws-s3` / `aws-s3`,
 RDS → `aws-rds`, EKS → `aws-eks` / `aws-eks`, AKS → `azure-aks`, VPC → `aws-vpc`.
 Lean `remote` (`prefapp/tfm`) for these; lean `inline` for anything else or
 genuinely bespoke.
-
-## Features catalog (ComponentClaim)
-
-Discover names and versions with `npx @firestartr/fs-forge-cli@{version} features discover --json`; read each Feature's purpose with `features discover --readme <feature-name>` (`../playbooks/feature-advisor.md`).
 
 ## Branch strategies
 

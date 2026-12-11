@@ -4,25 +4,25 @@ All mutations land here. `create-claim`/`edit-claim` supply the body. Landing us
 
 ## Governance
 
-Apply `../SKILL.md` Common rules. **PR-only; never commit to `main`**: branch → PR → merge. Host composite tools (`create_claim_pr`, `github_create_pr_with_changes`, `github_propose_changes_dry_run`) are fallbacks when `fs-forge-cli`/`gh` cannot cover a task.
+Apply `../SKILL.md` (workflow and Common rules). **PR-only; never commit to `main`**: branch → PR → merge. Host composite tools (`create_claim_pr`, `github_create_pr_with_changes`, `github_propose_changes_dry_run`) are fallbacks when `fs-forge-cli`/`gh` cannot cover a task.
 
 ## fs-forge-managed flow (`create`/`edit`/`apply -f --commit`)
 
-### Step 1: Dry-run
+### Step 1: Plan command
 
-**edit:** `edit` with `--diff` (no `--commit`); fix validation errors, show the unified YAML Claim diff, not relation tree, and get approval (`../reference/fs-forge-edit.md`).
+**edit:** `edit` with `--diff` (`../reference/fs-forge-edit.md`); fix validation errors. The plan is the unified YAML Claim diff.
 
 **create:** the previously shown `create --show-defaults --json` fields (no `--commit`) are the plan (`create-claim.md` Step 3).
 
-**hand-written file** (offline create or hand edit): first check that every `user:` / `group:` / `system:` / `domain:` / `ref:secretsclaim:` reference points at an existing claim and that the name matches `^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$`, ≤63 chars (`../reference/reference.md`). Then `apply -f` without `--commit` (`../reference/fs-forge-apply.md`); for a hand edit, the plan also includes what changed from the claim read before editing.
+**hand-written file** (offline create or hand edit): first check that every `user:` / `group:` / `system:` / `domain:` / `ref:secretsclaim:` reference points at an existing claim and that the name follows the naming rules (`../reference/reference.md`). Then `apply -f` without `--commit` (`../reference/fs-forge-apply.md`); for a hand edit, the plan also includes what changed from the claim read before editing.
 
-### Step 2: Re-run with `--commit` and the audit-issue flags
+### Step 2: `--commit` with the audit-issue flags
 
 See `../reference/fs-forge-mutation-shared.md`'s `--commit` warning. After provisioning, it watches wet (state-repo) PR checks until finished; `--no-wait-for-checks` skips that.
 
 ### Step 3: Report the outcome
 
-Don't poll, hydrate or merge the wet PR yourself; `--commit` did it. Check the dispatched `provision-claim.yaml` run and link the audit issue.
+Check the dispatched `provision-claim.yaml` run and link the audit issue.
 If the output says `No wet PR found for this claim; skipping check watch.`, no
 checks were watched: don't report them as passed. Run
 `npx @firestartr/fs-forge-cli@{version} watch-checks <Kind>-<name> --current --json`
@@ -43,28 +43,28 @@ Before planning, check `kinds show <id> --json` → `delete`. If `delete.support
 
 ### `fs-forge-cli delete`
 
-#### Step 1: Decide flags before dry-running
+#### Step 1: Choose flags
 
-Choose flags before the dry-run; use the same command with `--commit` later:
+These flags apply to the plan command and to `--commit`:
 - Unprovision waits for claims PR Verify before merge by default; `--no-wait-for-checks` skips that.
 - If `kinds show` has `variants: true` (TFWorkspaceClaim), ask whether to keep variant CRs and pass `--include-variants`/`--no-include-variants` accordingly; otherwise omit.
 - Add `--no-wait` only if the client asks not to wait for unprovision.
-- Optional fast existence check for non-null `preflight`: `preflight --deletion` (`../reference/fs-forge-preflight.md`); it doesn't replace Step 2's dry-run.
+- Optional fast existence check for non-null `preflight`: `preflight --deletion` (`../reference/fs-forge-preflight.md`); it doesn't replace Step 2.
 
-#### Step 2: Dry-run
+#### Step 2: Plan command
 
-No `--commit`, to confirm the claim exists and preview the dispatch:
+Without `--commit` it confirms the claim exists and prints the dispatch plan:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} delete <Kind> <name> \
   [--include-variants|--no-include-variants]
 ```
 
-Show the printed plan (kind, name, `includeVariants`, `waitForClaimChecks`); it must match Step 1's flags.
+It prints the plan (kind, name, `includeVariants`, `waitForClaimChecks`); check it matches Step 1's flags.
 
-#### Step 3: Get approval, then re-run with `--commit` and the audit-issue flags
+#### Step 3: `--commit` with the audit-issue flags
 
-Audit-issue flags: `../reference/fs-forge-mutation-shared.md`'s `--commit` warning. `unprovision-claim.yaml` merges both state and claims PRs. Don't poll or merge yourself; report the dispatched run.
+Audit-issue flags: `../reference/fs-forge-mutation-shared.md`'s `--commit` warning. `unprovision-claim.yaml` merges both state and claims PRs.
 
 #### Step 4: Check run placement
 
@@ -81,10 +81,8 @@ for N in $(gh pr list --repo {state_repo} --state merged --search 'in:title "Aut
 done
 ```
 
-For each removed file, read its `last-state-pr` at `$BASE` (`../reference/diagnostics.md`, claim ↔ state), then check that PR's merge commit (no annotation: `$DEL`). A CR is confirmed by (a) a success `Terraform Destroy <cr-name>` status when no other removed file has that name, or (b) a success `<Kind> - destroy` check run when it is the only CR of that kind removed with that `last-state-pr`. A failed `<Kind> - destroy` is failed; otherwise unconfirmed. No `$DEL`, or any CR failed or unconfirmed (fs-forge-managed Step 3 rules): reopen the issue the unprovision run closed, `gh issue reopen {N} --repo {claims_repo}`. All confirmed: leave it closed.
+For each removed file, read its `last-state-pr` at `$BASE` (`../reference/diagnostics.md`, claim ↔ state), then check that PR's merge commit (no annotation: `$DEL`). A CR is confirmed by a success `Terraform Destroy <cr-name>` status or a success `<Kind> - destroy` check run, each only where it identifies the CR (`../reference/diagnostics.md`, apply/destroy). A failed `<Kind> - destroy` is failed; otherwise unconfirmed. No `$DEL`, or any CR failed or unconfirmed (fs-forge-managed Step 3 rules): reopen the issue the unprovision run closed, `gh issue reopen {N} --repo {claims_repo}`. All confirmed: leave it closed.
 
 ### No delete workflow exists
 
 If `delete.supported: false`, don't remove the file yourself. Tell the client no automated path exists; they must remove it by hand.
-
-Otherwise, confirm removal to the client once the change has landed.

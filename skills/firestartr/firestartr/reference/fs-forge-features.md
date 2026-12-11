@@ -51,15 +51,18 @@ npx @firestartr/fs-forge-cli@{version} features list <component> --json
 
 ## Inline, unvalidated alternative: `create`/`edit`
 
-To attach on create or add/remove without a schema round-trip, use repeatable inline flags:
+Use inline flags only with known-valid `args` and no need for schema-derived flags. They do not fetch or validate the Feature schema, so run `validate` before landing (`--refresh` for the latest schema; see "Validating Feature args").
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} create component ... --feature 'name@1.2.3:{"enabled":true}'
 npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
+  --add-feature 'name#main:{"enabled":true}' --remove-feature other-name > {preview-file}
+npx @firestartr/fs-forge-cli@{version} validate -f {preview-file}
+npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
   --add-feature 'name#main:{"enabled":true}' --remove-feature other-name --commit
 ```
 
-Form: `name@version:{...}` or `name#ref:{...}`; the colon and JSON object are required, including `{}` for no args. Inline flags do **not** fetch or validate the Feature schema: run `validate` before landing (`--refresh` for the latest schema).
+Form: `name@version:{...}` or `name#ref:{...}`; the colon and JSON object are required, including `{}` for no args. `edit` without `--commit` prints the edited claim to stdout: redirect it to `{preview-file}`, a `mktemp` path outside the repo. For `create`, preview and validate the same way (`../playbooks/create-claim.md` Step 3).
 
 ## Validating Feature args
 

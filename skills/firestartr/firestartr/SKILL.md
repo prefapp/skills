@@ -8,23 +8,28 @@ disable-model-invocation: true
 
 Translate the client's request and report results in their terms; never say "claim" to them. Run Steps 1-3 in order.
 
+## Workflow for every change
+
+Create, edit, delete, hydrate, Feature changes and `app apply` all follow this loop. Playbooks and references give only the commands. Read-only requests skip it.
+
+1. **Dry-run.** Run the command without `--commit` (for `app apply`, run `app plan`). Show its output to the client.
+2. **Wait for a yes.** Run nothing with `--commit`, and no `app apply`, before the client says yes. A no or a change request returns to step 1. Deletes need an explicit go-ahead.
+3. **Commit.** Run the same command with `--commit`. `app plan` takes no `--commit`: run `app apply` (`playbooks/deploy-service.md`).
+4. **Show the result:** the applied state and the run or PR links.
+
+One coherent operation gets one loop; unrelated requests get separate loops. Execute only the matched playbook's numbered steps; a new need means re-classify and start a new loop. Landing details: `playbooks/lifecycle.md`.
+
 **Asking the client:** use `grilling` if available: one question at a time,
 each with a recommended answer. Prefer exploring the repos over asking.
 
-**Tool preference:** try `fs-forge-cli` first and read its output fully. Use raw `gh` (`reference/gh-cookbook.md`) only for what the CLI can't do.
+**Tool preference:** try `fs-forge-cli` first and read its output fully. Command forms and flags: `reference/fs-forge-cookbook.md` (index of the fs-forge references). Use raw `gh` (`reference/gh-cookbook.md`) only for what the CLI can't do.
 
 ## Common rules
 
 Apply to every invocation, on top of whatever the matched playbook adds:
 
-- **Step commitment.** After classification and client approval, execute only the matched playbook's numbered steps. Re-classify and get fresh approval for any new need; never expand silently.
-- **Every mutation goes through `lifecycle`**, including create, edit, and delete.
-- **Read current state before editing.** Fetch the live claim before proposing changes; array fields replace entirely.
-- **Pre-check before planning.** Use the kind's `preflight` value from
-  `kinds show`; if null, use `reference/fs-forge-discovery.md`. See
-  `reference/fs-forge-preflight.md`. If the target exists, tell the client
-  and suggest the right action instead (e.g. edit, not create).
-- **Plan → confirm → execute → result.** Run the CLI dry-run (the command without `--commit`) and show its output. Run with `--commit` only after the client says yes, then show the applied state. No mutation without approval; deletes need explicit go-ahead. One coherent operation gets one cycle; unrelated requests get separate cycles.
+- **Read current state before editing** (`playbooks/edit-claim.md` Step 1).
+- **Pre-check before planning** (`reference/fs-forge-preflight.md`). If the target exists, tell the client and suggest the right action instead (e.g. edit, not create).
 - **Stop on first failure.** Report successes and failures; wait for instructions.
 - **Flag plan-vs-result discrepancies.** Ask whether to investigate or roll back.
 - **Dual-layer errors.** Lead with a client-friendly explanation, followed by technical detail.

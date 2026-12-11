@@ -10,9 +10,7 @@ gh api repos/{claims_repo}/contents/{path} --jq '.content' | base64 -d
 
 ## Discover Terraform modules (TFWorkspaceClaim)
 
-Commands for `reference.md`'s Terraform modules section, if sourcing
-`remote` from Prefapp's own `prefapp/tfm` (public; discover, don't guess:
-`inline` needs none of this):
+Commands for sourcing `remote` modules (`reference.md` → "Terraform modules"):
 
 ```bash
 # List available modules (dirs under modules/)

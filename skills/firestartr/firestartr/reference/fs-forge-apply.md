@@ -4,7 +4,7 @@
 
 ## Land a claim file
 
-`apply` runs the same validation as `validate -f`; don't run `validate` first. Dry-run:
+`apply` runs the same validation as `validate -f`; don't run `validate` first. Without `--commit`:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} apply -f {claim-file} [--path {path}]
@@ -21,7 +21,7 @@ Provisioning is the same as `create`/`edit --commit`.
 
 ## Create or update
 
-The claims map decides, keyed by `<Kind>-<name>` from the file. A known key updates the claim at its claims-map path. An unknown key creates it at the kind's deterministic path. So a create file whose name already exists overwrites that claim, and a changed `name` creates a second claim: pre-check uniqueness first (`create-claim.md` Step 2).
+The claims map decides, keyed by `<Kind>-<name>` from the file. A known key updates the claim at its claims-map path. An unknown key creates it at the kind's deterministic path. So a create file whose name already exists overwrites that claim, and a changed `name` creates a second claim. For an offline create, pre-check uniqueness first (`../playbooks/create-claim.md` Step 2). For a hand edit, keep the original `<Kind>-<name>` so the file updates the existing claim.
 
 ## `--path`
 
@@ -31,6 +31,6 @@ Required for a new SecretsClaim or TFWorkspaceClaim: a normalized `claims/.../{n
 
 The CLI publishes its own serialized form of the file, so the file's comments and key order are not kept.
 
-## Dry-run output
+## Output without `--commit`
 
 The claim goes to stdout. The target goes to stderr, as `Would create <Kind>-<name> at <path>` or `Would update <Kind>-<name> at <path>`, only when the claims repo can be read. If it cannot, stderr says `Could not read the claims repo: ...`, or prints nothing when no org resolves. Without the target line, create versus update is unknown.

@@ -12,13 +12,11 @@ unavailable.
 
 ## Edit an existing claim
 
-Mutation flags come from the same discovery step as `create`: run
+Mutation flags: discover as for `create` (`fs-forge-mutation-shared.md`), with
 `npx @firestartr/fs-forge-cli@{version} create <kind> --help --json` for the
-target kind and reuse the returned flag `path`s (`fs-forge-mutation-shared.md`).
-`edit --help --json` mixes every kind's flags together since the kind isn't
-known until the reference argument is parsed: don't use it for discovery.
+target kind. `edit --help --json` mixes every kind's flags: don't use it.
 
-Always dry-run before committing:
+Without `--commit`:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
@@ -27,7 +25,7 @@ npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
   --diff --show-defaults
 ```
 
-`--diff` prints a Claim diff to stderr, not a relation tree. Always add `--show-defaults`: the after side includes repo defaults (`fs-forge-mutation-shared.md`). With `--json`, see `schema show MutationDiff` (`fs-forge-cookbook.md`); without `--show-defaults`, `--diff --json` emits a flat `ClaimDiff[]` of `{path, before, after}`. Show the diff and get approval before re-running with `--commit` (`fs-forge-mutation-shared.md`):
+`--diff` prints a Claim diff to stderr, not a relation tree. Always add `--show-defaults`: the after side includes repo defaults (`fs-forge-mutation-shared.md`). With `--json`, see `schema show MutationDiff` (`fs-forge-cookbook.md`); without `--show-defaults`, `--diff --json` emits a flat `ClaimDiff[]` of `{path, before, after}`. `--commit` publishes (`fs-forge-mutation-shared.md`):
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
@@ -36,4 +34,4 @@ npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
 
 If the field you need isn't exposed by `--help --json` (e.g. editing one
 element inside an array of objects without recomputing the whole array), fall
-back to a hand edit landed with `apply -f` (`edit-claim.md` → "Manual fallback").
+back to a hand edit landed with `apply -f` (`../playbooks/edit-claim.md` → "Manual fallback").
