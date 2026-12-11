@@ -20,7 +20,7 @@ Read only the matched failure surface.
 
 ## Diagnose, don't fix: with one exception
 
-Report findings and route fixes to `create-claim`/`edit-claim`/`lifecycle`; never edit here. Exception: offer to trigger re-hydration (`../reference/fs-forge-hydrate.md`), as in `catalog.md` and `reconciliation.md` Freshness.
+Report findings and route fixes to `create-claim`/`edit-claim`/`lifecycle`; never edit here. Exception: offer to trigger re-hydration (`../reference/fs-forge-hydrate.md`), as in `reconciliation.md`'s un-hydrated trap.
 
 ## Escalation boundary
 

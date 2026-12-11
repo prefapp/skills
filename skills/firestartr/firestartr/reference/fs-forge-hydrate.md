@@ -12,7 +12,7 @@ Without `--commit`, `hydrate` checks the claim exists and prints the workflow an
 npx @firestartr/fs-forge-cli@{version} hydrate <kind> <name>
 ```
 
-`--commit` dispatches on the default branch, waits for the run, then prints JSON with `status` and `runUrl`:
+`--commit` dispatches on the default branch, waits for the run, then prints JSON with `status`, `runUrl` and, once the run completes, `runId`:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} hydrate <kind> <name> --commit

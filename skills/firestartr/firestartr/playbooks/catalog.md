@@ -19,4 +19,4 @@ For flat inventory or a stale catalog, `fs-forge discovery org-elements` reads t
 
 ## Freshness
 
-Catalog hydration runs every ~6h. If the latest claim commit is newer than the catalog's, say so and offer hydration (`../reference/fs-forge-hydrate.md`); don't present stale data as authoritative (`reconciliation.md`).
+Catalog hydration runs every ~6h; `fs-forge hydrate` is per claim and does not refresh it. If the latest claim commit is newer than the catalog's, say so; don't present stale data as authoritative (`reconciliation.md`).

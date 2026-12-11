@@ -22,7 +22,7 @@ npx @firestartr/fs-forge-cli@{version} kinds show <kind> --json | jq -r '.orgFie
 
 `create`/`edit`/`apply -f --commit` creates a branch, commits the claim, opens the PR and dispatches `provision-claim.yaml`, which waits for verify, merges, dispatches and waits for hydration when applicable, and merges the wet PR. Never use before client approval or follow with manual hydration. For status, check the dispatched run; trigger a separate manual hydrate (`fs-forge-hydrate.md`) only if explicitly requested.
 
-Every `--commit`, on any command, carries an audit issue:
+Every `--commit` except `hydrate`'s, which takes neither `--issue` nor `--create-issue`, carries an audit issue:
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> ... --commit \
