@@ -84,7 +84,7 @@ Always pass `--providers.github.name=<claim name>`, `--providers.github.org`
 and `--providers.github.privacy`: PR Verify requires `name`, the CLI does not
 derive it, and any `providers.github` flag stops the org defaults merging, so
 `--show-defaults` then shows no `org-default` rows. Before Step 3, take org and
-privacy from `defaults show group --org {org}`.
+privacy from `npx @firestartr/fs-forge-cli@{version} defaults show group`.
 
 Non-slug name: `../reference/reference.md` naming rules (`name` slug;
 `profile.displayName` / `providers.github.name` keep the original, so pass
