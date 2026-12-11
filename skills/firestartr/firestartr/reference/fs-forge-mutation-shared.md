@@ -20,7 +20,7 @@ npx @firestartr/fs-forge-cli@{version} kinds show <kind> --json | jq -r '.orgFie
 
 ## The `--commit` warning
 
-`create`/`edit`/`apply -f --commit` creates a branch, commits the claim, opens the PR and dispatches `provision-claim.yaml`, which waits for verify, merges, dispatches and waits for hydration when applicable, and merges the wet PR. Never follow with manual hydration. For status, check the dispatched run; trigger a separate manual hydrate only if explicitly requested; it leaves the state PR for you to merge (`fs-forge-hydrate.md`).
+`create`/`edit`/`apply -f --commit` creates a branch, commits the claim, opens the PR and dispatches `provision-claim.yaml`, which waits for verify, merges, dispatches and waits for hydration when applicable, and merges the wet PR. Never follow with manual hydration. For status, check the dispatched run; trigger a separate manual hydrate only if explicitly requested (`fs-forge-hydrate.md` says who merges the state PR).
 
 Every `--commit` except `hydrate`'s, which takes neither `--issue` nor `--create-issue`, carries an audit issue:
 

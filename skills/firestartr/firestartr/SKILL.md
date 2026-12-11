@@ -12,9 +12,8 @@ Translate the client's request and report results in their terms; never say "cla
 
 Create, edit, delete, hydrate, Feature changes and `app apply` all follow this loop. Playbooks and references give only the commands. Read-only requests skip it.
 
-1. **Dry-run.** Run the command without `--commit` (for `app apply`, run `app plan`). Show its output to the client.
-2. **Wait for a yes.** Run nothing with `--commit`, and no `app apply`, before the client says yes. A no or a change request returns to step 1. Deletes need an explicit go-ahead.
-3. **Commit.** Run the same command with `--commit`.
+1. **Dry-run.** Run the command without `--commit` (for `app apply`, run `app plan`). Show its output to the client.2. **Wait for a yes.** Run nothing with `--commit`, and no `app apply`, before the client says yes. A no or a change request returns to step 1. Deletes need an explicit go-ahead.
+3. **Commit.** Run the same command with `--commit`. `app plan` takes no `--commit`: run `app apply` (`playbooks/deploy-service.md`).
 4. **Show the result:** the applied state and the run or PR links.
 
 One coherent operation gets one loop; unrelated requests get separate loops. Execute only the matched playbook's numbered steps; a new need means re-classify and start a new loop. Landing details: `playbooks/lifecycle.md`.

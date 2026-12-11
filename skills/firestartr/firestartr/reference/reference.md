@@ -35,7 +35,7 @@ Logical claim-field values: map them onto the flag paths discovered per `fs-forg
 - **ComponentClaim**: `type: service`, `lifecycle: production`,
   `system: system:default-system` (never `system:firestartr` unless the client
   names it), GitHub provider: `visibility: private`,
-  `branchStrategy: none`, `allowAutoMerge: true`,
+  `branchStrategy: {name: none, defaultBranch: main}`, `allowAutoMerge: true`,
   `deleteBranchOnMerge: true`, `features: []`,
   `sync: {enabled: true, period: 24h}`.
 - **UserClaim**: GitHub provider: `role: member`,
