@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR, or when another skill needs to maintain the domain model.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md or CODING_STANDARDS.md, or recording or editing an ADR, or when another skill needs to maintain the domain model.
 ---
 
 > **Before acting:** read any root `AGENTS.md` / `CLAUDE.md` and obey it: repo rules override this skill.
@@ -16,6 +16,7 @@ Most repos have a single [bounded context](https://martinfowler.com/bliki/Bounde
 ```
 /
 ├── GLOSSARY.md
+├── CODING_STANDARDS.md
 ├── docs/
 │   └── adr/
 │       ├── 0001-some-decision.md
@@ -39,7 +40,7 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts (a mon
         └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed. If no `CODING_STANDARDS.md` exists, create it when the first rule is resolved.
 
 ## During the session
 
@@ -74,3 +75,15 @@ Only offer to create an ADR when all three are true:
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+
+### Update CODING_STANDARDS.md inline
+
+When a rule a reviewer can check in a diff is resolved, such as "every handler validates its input at the boundary", add it to `CODING_STANDARDS.md` as one imperative line under the area it governs. Write the rule, not the incident that produced it.
+
+To route a fact, ask in order:
+
+1. Is it the name of a domain concept? `GLOSSARY.md`.
+2. Does it pass the three ADR tests? An ADR.
+3. Can a reviewer check it by reading a diff? `CODING_STANDARDS.md`.
+
+A fact that passes none of these does not belong in the domain model.
