@@ -60,9 +60,13 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### Update GLOSSARY.md inline
+### Ask before writing
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+Before you add a term to `GLOSSARY.md`, write an ADR, or add a rule to `CODING_STANDARDS.md`, show the user the exact entry and write it only after they approve. Ask as each one is resolved; don't batch them up.
+
+### Update GLOSSARY.md
+
+When the user approves a term, add it to `GLOSSARY.md`. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
 `GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
@@ -76,9 +80,9 @@ Only offer to create an ADR when all three are true:
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
 
-### Update CODING_STANDARDS.md inline
+### Update CODING_STANDARDS.md
 
-When a rule a reviewer can check in a diff is resolved, such as "every handler validates its input at the boundary", add it to `CODING_STANDARDS.md` as one imperative line under the area it governs. Write the rule, not the incident that produced it.
+When the user approves a rule a reviewer can check in a diff, such as "every handler validates its input at the boundary", add it to `CODING_STANDARDS.md` as one imperative line under the area it governs. Write the rule, not the incident that produced it.
 
 To route a fact, ask in order:
 
