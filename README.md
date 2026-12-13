@@ -32,6 +32,8 @@ per-harness layout, updating, and version pinning: see each set's README.
 
 ```sh
 ./tests/test_install.sh
+node tests/markdown-links.mjs     # relative pointers in skills/ resolve
+./tests/test_markdown_links.sh
 ```
 
 ## Attribution
