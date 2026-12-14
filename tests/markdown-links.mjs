@@ -39,7 +39,7 @@ for (const file of markdownFiles(join(root, 'skills'))) {
       return;
     }
     const targets = [];
-    for (const match of line.replace(/`[^`]*`/g, '').matchAll(/\]\(([^)\s]+)\)/g)) {
+    for (const match of line.replace(/`[^`]*`/g, '').matchAll(/\]\(([^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/g)) {
       targets.push({ target: match[1], link: true });
     }
     for (const match of line.matchAll(/`([^`\s]+\.md)(?:#[^`\s]*)?(?::[\d–-]+)?`/g)) {
