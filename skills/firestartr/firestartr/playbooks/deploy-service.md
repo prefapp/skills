@@ -44,6 +44,8 @@ npx @firestartr/fs-forge-cli@{version} schema show AppInputs
 
 Read candidates and proposals from `discover`: registry aliases, Service `owner` and `system` (including any cross-service disagreement), `release_type`, and proposed `track` per env.
 
+**Completion:** `<app>` and `<service>` confirmed and `discover`'s candidates read.
+
 ### Step K2: Resolve inputs with the client
 
 Ask one question at a time with a recommended answer (`../SKILL.md`). Skip anything `discover` resolved unambiguously; the CLI derives `state_repo` and namespaces.
@@ -54,6 +56,8 @@ Ask one question at a time with a recommended answer (`../SKILL.md`). Skip anyth
 4. **Track and flavor (`targets[].track`, `targets[].flavor`).** Propose `discover`'s `track` (`snapshots`, `pre-releases`, or `releases`) for each env and confirm. Ask `flavor` only if non-default.
 5. **Release type (`service.release_type`).** Skip if `discover` read it from `release-please-config.json`; otherwise confirm `discover`'s language proposal.
 6. **Conditional overrides.** Ask to pick `owner` or `system` only when `discover` reports disagreement across the App's Services. Pass `service.service_names` only when the client overrides `[<service>]`.
+
+**Completion:** every question above answered or skipped; `AppInputs` is fully resolved.
 
 ### Step K3: Write temp inputs and run `app plan`
 
@@ -67,7 +71,7 @@ Pass `--out {render-dir}` (a `mktemp -d` path) when guiding the client manually 
 
 Show the client:
 
-- **Ordered steps.** Step 1 lands `{claims_repo}` with one PR per claim: `app-<app>`, then Service. The Service PR edits the Service claim to add the `build_and_dispatch_docker_images` and `release_please` Features; tell the client before running `app apply`. Step 2 opens `{org}/.firestartr` and `app-<app>` in parallel after Step 1 provisions; merge `{org}/.firestartr` first so `app-<app>` validation reads `apps/<app>.yaml`. Step 3 opens the Service repo `.github/make_dispatches.yaml` PR after all Step 2 PRs merge.
+- **Ordered steps.** Plan phase 1 lands `{claims_repo}` with one PR per claim: `app-<app>`, then Service. The Service PR edits the Service claim to add the `build_and_dispatch_docker_images` and `release_please` Features; tell the client before running `app apply`. Plan phase 2 opens `{org}/.firestartr` and `app-<app>` in parallel after plan phase 1 provisions; merge `{org}/.firestartr` first so `app-<app>` validation reads `apps/<app>.yaml`. Plan phase 3 opens the Service repo `.github/make_dispatches.yaml` PR after all plan phase 2 PRs merge.
 - **Conflicts and failed checks.** Format existing-file conflicts (never overwritten) and failed checks as a plain-language client checklist. For a `build-images` failure, `.github/build_images.yaml` belongs to the Service owner. If the file is missing, propose the smallest file holding the flavor keys the check names, each pointing at the repo's Dockerfile; otherwise propose the smallest patch that fixes what the check names, keeping the existing config. Open the Service-repo PR only after the client confirms. For an `argocd-app` failure, stop and hand off to the platform team using the checklist text the CLI prints: "Ask the platform team to create the `ApplicationSet` and `AppProject` `app-<app>` in `<org>/state-argocd`."
 - **Developer opt-ins** that `plan` notes (`values.yaml` / `global.yaml` / `<service>.yaml`, `AUTO_MERGE`, `extra_artifacts/`, `set: global.chart_version`).
 
@@ -77,6 +81,8 @@ Act on the exit code:
 - **Exit 1.** Stopping conflict or failed check; stop here and hand the checklist to the client. Treat files already written to `{render-dir}` as a draft; hand them over only after `app plan` exits 0.
 - **Exit 2.** Bad inputs or resolve error; fix `{inputs-file}` or discovery/auth errors and re-run `app plan`.
 
+**Completion:** `app plan` exits 0 (exit-code list above).
+
 ### Step K4: Walk the steps (default) or run `app apply` (on request)
 
 Ask whether the client wants to walk the steps themselves (recommended default) or have you open the PRs with `app apply`.
@@ -85,7 +91,7 @@ Ask whether the client wants to walk the steps themselves (recommended default) 
 
 For each step in `plan`'s order:
 
-1. Give the repo, branch, rendered file paths under `{render-dir}`, PR to open, and merge or wait condition before the next step (in Step 2, merge `{org}/.firestartr` before `app-<app>`).
+1. Give the repo, branch, rendered file paths under `{render-dir}`, PR to open, and merge or wait condition before the next step (in plan phase 2, merge `{org}/.firestartr` before `app-<app>`).
 2. After the client finishes a step, re-run `npx @firestartr/fs-forge-cli@{version} app plan --inputs {inputs-file}` to confirm the repo matches and checks clear before moving on.
 
 #### Path B: Land via `app apply` (only on explicit request)
@@ -99,18 +105,22 @@ npx @firestartr/fs-forge-cli@{version} app apply --inputs {inputs-file} \
 
 Issue-text rules and reusing an issue (`--issue {N}`): `../reference/fs-forge-mutation-shared.md`. Add `--no-wait`, `--timeout <seconds>`, or `--org-plan free|paid` only when needed or requested.
 
-`app apply` lands Step 1 claims through the provision workflow, then opens the Step 2 and Step 3 PRs without merging them. Tell the client to merge the opened PRs in order: `{org}/.firestartr` first, then `app-<app>`, then the Service repo PR.
+`app apply` lands plan phase 1 claims through the provision workflow, then opens the plan phase 2 and plan phase 3 PRs without merging them. Tell the client to merge the opened PRs in order: `{org}/.firestartr` first, then `app-<app>`, then the Service repo PR.
 
 Act on the exit code:
 
 - **Exit 0.** Done; proceed to Step K5.
-- **Exit 1.** Failed or not ready; stop and report completed PRs, pending PRs, and failed checks (`troubleshooting.md`). If Step 1 failed during provisioning after the claim landed on `main`, fix the cause and confirm provisioning succeeded before re-running, because a rerun trusts the claim files on `main` and skips Step 1.
+- **Exit 1.** Failed or not ready; stop and report completed PRs, pending PRs, and failed checks (`troubleshooting.md`). If plan phase 1 failed during provisioning after the claim landed on `main`, fix the cause and confirm provisioning succeeded before re-running, because a rerun trusts the claim files on `main` and skips plan phase 1.
 - **Exit 2.** Setup error (bad inputs, auth, or resolve error); stop and report it.
-- **Exit 3.** Pending (timeout or `--no-wait`). If Step 1 is pending, its claim PRs belong to the provision workflow: confirm provisioning succeeded before re-running, as for exit 1. Otherwise report the open Step 2–3 PRs and merge order for the client. Then re-run `app apply --inputs {inputs-file} --issue {N}`.
+- **Exit 3.** Pending (timeout or `--no-wait`). If plan phase 1 is pending, its claim PRs belong to the provision workflow: confirm provisioning succeeded before re-running, as for exit 1. Otherwise report the open plan phase 2–3 PRs and merge order for the client. Then re-run `app apply --inputs {inputs-file} --issue {N}`.
+
+**Completion:** Path A: a re-run `app plan` exits 0 after the client's last step. Path B: `app apply` exits 0 (exit-code list above).
 
 ### Step K5: Report
 
 Summarize in client terms: App, Service, Deployment targets and tracks wired, PRs landed or verified, and remaining client checklist items (such as populating `values.yaml` or triggering the initial state-repo deployment render). Delete `{inputs-file}`, and delete `{render-dir}` once the client no longer needs it.
+
+**Completion:** summary delivered and `{inputs-file}` deleted.
 
 ## Terraform workspaces path
 
