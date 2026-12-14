@@ -17,7 +17,7 @@ A platform fits when its `tenants` include the component's tenant: the tenant it
 
 Offer every fitting platform of every `type`, with its envs, and recommend one. Suggest external hosting only when no platform fits; bootstrapping a new platform is out of scope.
 
-**Completion:** the client picked a platform and env. `kubernetes` → [Kubernetes path](#kubernetes-path); `tfworkspaces` → [Terraform workspaces path](#terraform-workspaces-path).
+**Completion:** the client picked a platform and env. If the client only asked where it can deploy, stop here after the ranked list. `kubernetes` → [Kubernetes path](#kubernetes-path); `tfworkspaces` → [Terraform workspaces path](#terraform-workspaces-path).
 
 ## Kubernetes path
 
@@ -42,7 +42,7 @@ npx @firestartr/fs-forge-cli@{version} app discover --app <app> --service <servi
 npx @firestartr/fs-forge-cli@{version} schema show AppInputs
 ```
 
-Read candidates and proposals from `discover`: platforms (`tenants`, `envs`), registry aliases, Service `owner` and `system` (including any cross-service disagreement), `release_type`, and proposed `track` per env.
+Read candidates and proposals from `discover`: registry aliases, Service `owner` and `system` (including any cross-service disagreement), `release_type`, and proposed `track` per env.
 
 ### Step K2: Resolve inputs with the client
 
@@ -124,6 +124,8 @@ Create a TFWorkspaceClaim (`create-claim`) on the platform:
 - `--path claims/tfworkspaces/<platform>/<name>.yaml`; same `owner` and `system` as the component.
 - A module that delivers what the component needs (`../reference/reference.md` "Terraform modules"); for example a static site → `aws-cloudfront-delivery`.
 
+**Completion:** the TFWorkspaceClaim PR merged and hydrated to `state-infra`.
+
 ### Step T2: Wait for the apply
 
 Merge the workspace's `state-infra` PR (`../reference/fs-forge-hydrate.md`) and wait for its apply. Read the `Outputs:` block of the PR's "Apply Succeeded" comment (`../reference/diagnostics.md` "Apply / destroy").
@@ -133,6 +135,8 @@ Merge the workspace's `state-infra` PR (`../reference/fs-forge-hydrate.md`) and 
 ### Step T3: Install the deploy Feature
 
 Pick the Feature that deploys to what the module created (`feature-advisor`; CloudFront + S3 → `cloudfront_s3_build_and_deploy`). Add it to the component (`edit-claim`), filling its `args.*` from Step T2's outputs and Step P's tenant and env.
+
+**Completion:** the deploy Feature PR merged on `{claims_repo}` and hydrated.
 
 ### Step T4: Report
 
