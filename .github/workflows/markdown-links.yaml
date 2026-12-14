@@ -1,0 +1,33 @@
+---
+name: Check skill pointers
+
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'tests/markdown-links.mjs'
+      - 'tests/test_markdown_links.sh'
+      - '.github/workflows/markdown-links.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-pointers:
+    name: Check skill pointers
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Check relative pointers resolve
+        run: node tests/markdown-links.mjs
+
+      - name: Test the pointer check
+        run: bash tests/test_markdown_links.sh
