@@ -26,10 +26,18 @@ function namesInSkill(file) {
 
 const broken = [];
 for (const file of markdownFiles(join(root, 'skills'))) {
-  let fence = false;
+  let fence = null;
   readFileSync(file, 'utf8').split(/\r?\n/).forEach((line, index) => {
-    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
-    if (fence) return;
+    if (fence) {
+      const close = line.match(/^\s*(`{3,}|~{3,})\s*$/);
+      if (close && close[1][0] === fence.char && close[1].length >= fence.length) fence = null;
+      return;
+    }
+    const open = line.match(/^\s*(`{3,}|~{3,})/);
+    if (open) {
+      fence = { char: open[1][0], length: open[1].length };
+      return;
+    }
     const targets = [];
     for (const match of line.replace(/`[^`]*`/g, '').matchAll(/\]\(([^)\s]+)\)/g)) {
       targets.push({ target: match[1], link: true });
