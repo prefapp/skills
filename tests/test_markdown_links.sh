@@ -14,6 +14,11 @@ A pattern `^[a-z]([a-z0-9]*)?$` is no link.
 ```
 [fenced](missing.md) `fenced-missing.md`
 ```
+````
+```
+[nested](missing-nested.md) `nested-missing.md`
+```
+````
 EOF
 cat > "$SKILL/reference/shared.md" <<'EOF'
 Fine: `../playbooks/troubleshooting.md` and [up](../SKILL.md).
