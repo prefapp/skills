@@ -26,7 +26,7 @@ npx @firestartr/fs-forge-cli@{version} features add --name <feature> --help --js
 
 - `features edit <component>` without `--version` or `--ref`: the claim's stored `version` or `ref` pin.
 - `--version <v>` or `version: <v>`: version `<v>`.
-- `--ref <r>` or `ref: <r>`: `<name>-v<x.y.z>` resolves to `<x.y.z>`, and `<name>-v<major>` resolves to the highest published version of that major. Any other ref, such as a branch like `main`, a sha, or another Feature's tag, fails with an error naming the Feature and ref and suggests `version:` instead. It never falls back to the index's current version. `validate` fails on a claim pinning a branch or sha the same way.
+- `--ref <r>` or `ref: <r>`: `<name>-v<x.y.z>` resolves to a published `<x.y.z>`, and `<name>-v<major>` resolves to the highest published version of that major, or fails if no matching version is published. Any other ref, such as a branch like `main`, a sha, or another Feature's tag, fails with an error naming the Feature and ref and suggests `version:` instead. It never falls back to the index's current version. `validate` fails on a claim pinning a branch or sha the same way.
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} features add <component> \
