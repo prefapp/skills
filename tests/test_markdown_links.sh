@@ -24,6 +24,7 @@ cat > "$SKILL/reference/shared.md" <<'EOF'
 Fine: `../playbooks/troubleshooting.md` and [up](../SKILL.md).
 Broken: `troubleshooting.md#section` and `lifecycle.md`.
 Broken link: [gone](../playbooks/gone.md).
+Titled link: [gone](../playbooks/gone-titled.md "Details").
 EOF
 touch "$SKILL/playbooks/lifecycle.md"
 
@@ -32,7 +33,8 @@ if output="$(node "$ROOT/tests/markdown-links.mjs" "$TMP" 2>&1)"; then
 fi
 expected="skills/group/demo/reference/shared.md:2: troubleshooting.md does not resolve from this file
 skills/group/demo/reference/shared.md:2: lifecycle.md does not resolve from this file
-skills/group/demo/reference/shared.md:3: ../playbooks/gone.md does not resolve from this file"
+skills/group/demo/reference/shared.md:3: ../playbooks/gone.md does not resolve from this file
+skills/group/demo/reference/shared.md:4: ../playbooks/gone-titled.md does not resolve from this file"
 if [ "$output" != "$expected" ]; then
   echo "unexpected output:"; echo "$output"; exit 1
 fi
