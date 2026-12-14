@@ -11,7 +11,7 @@ gh api repos/{org}/.firestartr/contents/platforms --jq '.[].name'
 gh api -H 'Accept: application/vnd.github.raw' repos/{org}/.firestartr/contents/platforms/{file}
 ```
 
-Each file gives `type`, `tenants`, `envs`, and for `tfworkspaces` the `allowedClaims` (`resourceTypes`, `providers`, `backend`). Read the component's claim (`owner`, `system`) and its system's claim (`domain`).
+Each file gives `type`, `tenants`, `envs`, and for `tfworkspaces` the `allowedClaims` (`resourceTypes`, `providers`, `backend`). Read the component's claim (`owner`, `system`) and its system's claim (`domain`). If it has no claim yet, ask the client for its owner team and system instead of creating one.
 
 A platform fits when its `tenants` include the component's tenant: the tenant its owner team or system domain names (`group:team-marketing`, `domain:marketing` → `marketing`). Ask when no tenant matches clearly. Rank first the fitting platforms already hosting components of the same `system` (TFWorkspaceClaims under `{claims_repo}` `claims/tfworkspaces/<platform>/`, targets in `{org}/.firestartr/apps/*.yaml`).
 
