@@ -22,11 +22,11 @@ All four subcommands error if the claim isn't a ComponentClaim.
 npx @firestartr/fs-forge-cli@{version} features add --name <feature> --help --json
 ```
 
-`--help --json` lists the `args.*` of the index's current Feature version (it has no claim to read). The schema that parses and validates `args.*` depends on the pin:
+`--help --json` lists `args.*` from the index's current Feature version; the command resolves the pinned version when it runs. The schema that parses and validates `args.*` depends on the pin:
 
-- `features edit <component>` without `--version`/`--ref`: the claim's pinned `version`.
-- `features edit --version <v>`: version `<v>`.
-- `--ref` pins: the index's current version.
+- `features edit <component>` without `--version` or `--ref`: the claim's stored `version` or `ref` pin.
+- `--version <v>` or `version: <v>`: version `<v>`.
+- `--ref <r>` or `ref: <r>`: `<name>-v<x.y.z>` resolves to `<x.y.z>`, and `<name>-v<major>` resolves to the highest published version of that major. Any other ref, such as a branch like `main`, a sha, or another Feature's tag, fails with an error naming the Feature and ref and suggests `version:` instead. It never falls back to the index's current version. `validate` fails on a claim pinning a branch or sha the same way.
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} features add <component> \
@@ -56,10 +56,10 @@ Use inline flags only with known-valid `args` and no need for schema-derived fla
 ```bash
 npx @firestartr/fs-forge-cli@{version} create component ... --feature 'name@1.2.3:{"enabled":true}'
 npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
-  --add-feature 'name#main:{"enabled":true}' --remove-feature other-name > {preview-file}
+  --add-feature 'name#name-v1:{"enabled":true}' --remove-feature other-name > {preview-file}
 npx @firestartr/fs-forge-cli@{version} validate -f {preview-file}
 npx @firestartr/fs-forge-cli@{version} edit <Kind>-<name> \
-  --add-feature 'name#main:{"enabled":true}' --remove-feature other-name --commit
+  --add-feature 'name#name-v1:{"enabled":true}' --remove-feature other-name --commit
 ```
 
 Form: `name@version:{...}` or `name#ref:{...}`; the colon and JSON object are required, including `{}` for no args. `edit` without `--commit` prints the edited claim to stdout: redirect it to `{preview-file}`, a `mktemp` path outside the repo. For `create`, preview and validate the same way (`../playbooks/create-claim.md` Step 3).
