@@ -80,8 +80,14 @@ _Avoid_: using "service" for the deployable unit.
 The code repo (a component) that builds the images an App deploys. For now, an
 App has exactly one Service.
 
+**Platform**:
+A place in a client's org where a component can deploy, of one type: a
+Kubernetes cluster or a set of Terraform workspaces. Each Platform serves some
+tenants and some envs.
+_Avoid_: cluster (only one type of Platform), hosting.
+
 **Deployment target**:
-One (cluster, tenant, env) combination of an App. Adding an env to an App adds a
+One (Platform, tenant, env) combination. Adding an env to an App adds a
 Deployment target.
 
 **Validation sweep**:
