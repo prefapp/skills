@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/prefapp/skills/compare/firestartr-v0.8.0...firestartr-v0.8.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **firestartr:** offer the org's platforms before suggesting where to deploy ([#174](https://github.com/prefapp/skills/issues/174)) ([8d445e7](https://github.com/prefapp/skills/commit/8d445e723f68b1aba66f518c17fd018ad3351804))
+
 ## [0.8.0](https://github.com/prefapp/skills/compare/firestartr-v0.7.0...firestartr-v0.8.0) (2026-12-11)
 
 
