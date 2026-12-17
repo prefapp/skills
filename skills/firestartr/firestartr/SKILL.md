@@ -36,7 +36,7 @@ Apply to every invocation, on top of whatever the matched playbook adds:
 
 ## Step 1: Resolve the target platform
 
-**Skill-target CLI version: `3.3.0`**
+**Skill-target CLI version: `3.3.2`**
 
 ```bash
 npx @firestartr/fs-forge-cli@{version} context --json
@@ -54,7 +54,7 @@ On error (exit 1; stderr `{"error":{"code","message"}}`):
 Touch no repository until `context` succeeds.
 
 Emit one line confirming the resolved context, e.g.:
-> `Using org: prefapp-demo (~/work/prefapp) | fs-forge: 3.3.0`
+> `Using org: prefapp-demo (~/work/prefapp) | fs-forge: 3.3.2`
 
 **Completion:** `{org}`, `{claims_repo}`, and `matchedPath` (possibly null). All playbooks and references use these values.
 
