@@ -66,7 +66,7 @@ Launch one sub-agent per axis in parallel, in the foreground, with your harness'
 
 - Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Also report (c) every place the diff loosens a check instead of passing it: an added test skip or `.only`, a new suppression comment (`eslint-disable`, `@ts-ignore`, `type: ignore`, `noqa`, `nolint`), a deleted assertion or test file, or a lowered threshold in CI, lint, test, or coverage config. Quote the hunk; each is a hard finding unless the spec asks for it. Under 400 words."
 
 **Spec sub-agent prompt**: include:
 
@@ -83,6 +83,13 @@ Launch one sub-agent per axis in parallel, in the foreground, with your harness'
 If the spec is missing, skip the Spec sub-agent and note this in the final report. Run the Debt sub-agent only when the diff adds behaviour or reshapes a module; for fixes, renames, docs, and config, skip it and note this in the final report.
 
 ### 5. Aggregate
+
+Open with a `## Doors` section: label each change in the diff **one-way** or **two-way**, with the reason, one-way first so the user reads those first. Judge from the diff yourself, whatever the author's label says.
+
+- **Two-way door**: reverting the commit puts everything back.
+- **One-way door**: something stays changed after the revert. Data was deleted, migrated, or written in a new format; something was published, sent, or is relied on by outside users (a release, a public API, a message); a secret was exposed.
+
+Whatever the repo's `CODING_STANDARDS.md` lists as a one-way door is one. When unsure, label it one-way.
 
 Present the reports under `## Standards`, `## Spec`, and `## Debt` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings: the axes are deliberately separate (see _Why separate axes_).
 

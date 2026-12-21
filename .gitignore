@@ -1,3 +1,6 @@
+/.agents/*
+!/.agents/skills
 .pi-subagents/
+.pi/
 brag-output/
 __pycache__
