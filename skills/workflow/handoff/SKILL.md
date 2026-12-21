@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
 
-Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
+Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it. List each approval the user gave for work not yet done, quoting it and what it covers; the next agent treats any approval missing from that list as not given and asks again.
 
 Include a "suggested skills" section in the document, naming which skills the next agent should invoke.
 
